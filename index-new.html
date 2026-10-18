@@ -38,6 +38,7 @@
           <a href="/whitepaper">Whitepaper<small>The DAO, token and governance</small></a>
           <a href="/development">Development<small>Multichain token and LayerZero contracts</small></a>
           <a href="/layertest">Bridge<small>Community test of the omnichain bridge</small></a>
+          <a href="#generator">PFP generator<small>Build your ROOT5 face, restyle it with AI</small></a>
           <a href="#found">Find us on<small>Listings and forum threads</small></a>
         </div>
       </details>
@@ -175,7 +176,7 @@
       </div>
 
       <div class="roster" aria-label="Character art">
-        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/root/squire/root-squire.webp" alt="Root as a Squire"><figcaption><b>Root</b><span>Lord · Squire</span></figcaption></figure>
+        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/root5dao-com/art/roster-root-squire.webp" alt="Root as a Squire, a cheerful tree-bark boy in a green root-patterned suit"><figcaption><b>Root</b><span>Lord · Squire</span></figcaption></figure>
         <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/rooth/squire/rooth-squire.webp" alt="Rooth as a Squire"><figcaption><b>Rooth</b><span>Lady · Squire</span></figcaption></figure>
         <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/sprites/sap/sap.webp" alt="Sap, the oldest sprite, a walking tree trunk"><figcaption><b>Sap</b><span>Arena master · trains every player</span></figcaption></figure>
         <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/sprites/seedagon/seedagon.webp" alt="Seedagon, a small leafy sprite holding a shovel"><figcaption><b>Seedagon</b><span>Greenhouse caretaker</span></figcaption></figure>
@@ -183,14 +184,51 @@
       </div>
       <div class="cta-row" style="justify-content:flex-start;margin-top:32px">
         <a class="btn btn-primary" href="https://docs.root5dao.com/">Read the game docs</a>
-        <a class="btn btn-ghost" href="/pfp.html">Make a ROOT5 PFP</a>
+        <a class="btn btn-ghost" href="#generator">Make a ROOT5 PFP</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PFP generator (#generator is the old home page's anchor) -->
+  <section id="generator" class="band" aria-labelledby="gen-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">PFP generator</div>
+        <h2 id="gen-h">Make your ROOT5 face</h2>
+        <p class="lede">Pick a background, body, head, glasses and hair, or roll a random one. Download it, or let the AI restyle it.</p>
+      </div>
+      <div class="gen" data-pfp data-pfp-lazy>
+        <div class="preview">
+          <canvas data-pfp-canvas width="800" height="800" aria-label="Your profile picture preview"></canvas>
+          <div class="cta-row" style="justify-content:flex-start">
+            <button class="btn btn-ghost" data-pfp-random type="button">Randomize</button>
+            <button class="btn btn-primary" data-pfp-download type="button">Download PNG</button>
+          </div>
+          <p class="muted" data-pfp-status role="status">Loading layers…</p>
+          <details class="ai-box" data-ai-open>
+            <summary>Restyle it with AI</summary>
+            <p class="muted">Pick a style and the AI repaints your combo, keeping the same face and accessories. Three free restyles per person per day.</p>
+            <div class="tabs" data-ai-styles aria-label="AI styles"></div>
+            <div data-ai-check class="ai-check"></div>
+            <button class="btn btn-primary" data-ai-go type="button">Restyle with AI</button>
+            <p class="muted" data-ai-msg role="status"></p>
+            <figure class="ai-result" data-ai-result hidden>
+              <img alt="Your profile picture, restyled by AI">
+              <button class="btn btn-ghost btn-sm" data-ai-download type="button">Download this version</button>
+            </figure>
+          </details>
+        </div>
+        <div>
+          <div class="tabs" data-pfp-tabs role="tablist"></div>
+          <div class="options" data-pfp-options role="tabpanel"></div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Buy (#token is the old home page's anchor for this section) -->
   <span id="token" class="anchor" aria-hidden="true"></span>
-  <section id="buy" class="band" aria-labelledby="buy-h">
+  <section id="buy" aria-labelledby="buy-h">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Get ROOT5</div>
@@ -238,13 +276,22 @@
       <div class="section-head">
         <div class="eyebrow">Fair launch</div>
         <h2 id="fair-h">No ICO. No presale. Freely tradeable.</h2>
-        <p class="lede">ROOT5 was never sold to investors. It launched in public on pump.fun, where anyone could buy at the same price as everyone else, and it has traded freely ever since.</p>
+        <p class="lede">ROOT5 was never sold to investors. It launched in public on pump.fun's bonding curve and has traded freely ever since. At launch the DAO bought 200M ROOT5 (20%) on that same public curve, and that allocation is disclosed below.</p>
       </div>
       <div class="facts">
         <div><h3>No ICO or token sale</h3><p>No ICO, no presale, no private or seed round, no whitelist. The DAO has never sold tokens to fund itself.</p></div>
-        <div><h3>Freely tradeable</h3><p>No lockups and no vesting cliffs waiting to unlock on buyers. Anyone can buy or sell at any time.</p></div>
+        <div><h3>Freely tradeable</h3><p>No investor unlocks waiting to hit the market. Anyone can buy or sell at any time.</p></div>
         <div><h3>Fixed supply</h3><p>Mint authority and freeze authority are both disabled on-chain. Nobody can create more ROOT5 or freeze your tokens. <a href="https://solscan.io/token/AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Check on Solscan</a>.</p></div>
         <div><h3>Treasury in the open</h3><p>The DAO's ROOT5 sits in a public multisig. Every move needs two signers and waits 30 days in public first. <a href="#dao">How it works</a>.</p></div>
+      </div>
+      <div class="launch-buy">
+        <h3>The DAO's launch buy: 200M ROOT5</h3>
+        <ul>
+          <li><b>100M</b> DAO treasury, in the Squads multisig</li>
+          <li><b>80M</b> community airdrop to ROOTS holders</li>
+          <li><b>20M</b> development team</li>
+        </ul>
+        <p class="muted">Bought on the public pump.fun curve at launch, not minted or sold privately. Source: the <a href="/whitepaper">whitepaper</a>.</p>
       </div>
       <p class="muted" style="margin-top:28px;font-size:0.9rem;max-width:70ch">ROOT5 is a community token with no promise of value or returns. Crypto tokens are risky and can lose all their value. Nothing on this site is financial advice.</p>
     </div>
@@ -421,5 +468,6 @@
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/pfp.js" defer></script>
 </body>
 </html>

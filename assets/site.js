@@ -168,7 +168,7 @@ function initViewer() {
     if (mv) return;
     const s = document.createElement("script"); s.type = "module"; s.src = ROOT5.modelViewer; document.head.appendChild(s);
     mv = document.createElement("model-viewer");
-    Object.entries({ src: `${ROOT5.cdn}/3d/${current}.glb`, alt: "3D model", "camera-controls": "", "auto-rotate": "",
+    Object.entries({ src: `${ROOT5.cdn}/3d/${current}.glb?v=2`, alt: "3D model", "camera-controls": "", "auto-rotate": "",
       "rotation-per-second": "18deg", "shadow-intensity": "0.8", exposure: "1.1", "environment-image": "neutral",
       "interaction-prompt": "none", loading: "eager" }).forEach(([k, val]) => mv.setAttribute(k, val));
     mv.addEventListener("load", () => { stage.querySelector(".viewer-poster")?.remove(); });
@@ -183,7 +183,7 @@ function initViewer() {
     viewer.querySelectorAll("[data-model]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     viewer.querySelector("[data-vname]").textContent = b.dataset.name;
     viewer.querySelector("[data-vrole]").textContent = b.dataset.role;
-    if (mv) mv.setAttribute("src", `${ROOT5.cdn}/3d/${current}.glb`); else load();
+    if (mv) mv.setAttribute("src", `${ROOT5.cdn}/3d/${current}.glb?v=2`); else load();
   });
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: "200px" });

@@ -1,698 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Development - ROOT5 Token Omnichain Architecture | 6 Blockchains</title>
-    <meta name="description" content="ROOT5 token deployment across 6 blockchains: Solana SPL, BSC, Ethereum, Arbitrum, Base, and TON via LayerZero V2. Technical documentation and roadmap.">
-    <meta name="keywords" content="ROOT5 development, LayerZero V2, omnichain token, Solana development, cross-chain bridge, EVM deployment, TON blockchain, blockchain integration">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://root5dao.com/development">
-    <meta property="og:title" content="ROOT5 Development - Omnichain Architecture">
-    <meta property="og:description" content="ROOT5 token deployment across 6 blockchains via LayerZero V2. Technical documentation and roadmap.">
-    <meta property="og:image" content="https://root5dao.com/layers/logo.jpg">
-    <meta property="og:site_name" content="ROOT5 DAO">
-    
-    <!-- Twitter Card Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://root5dao.com/development">
-    <meta name="twitter:title" content="ROOT5 Development - Omnichain Architecture">
-    <meta name="twitter:description" content="ROOT5 token across 6 blockchains via LayerZero V2.">
-    <meta name="twitter:image" content="https://root5dao.com/layers/logo.jpg">
-    
-    <!-- Additional Meta Tags -->
-    <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
-    <meta name="author" content="ROOT5 DAO">
-    <link rel="canonical" href="https://root5dao.com/development">
-    
-    <link rel="icon" type="image/jpeg" href="/layers/logo.jpg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #22c55e;
-            --primary-light: #4ade80;
-            --primary-dark: #16a34a;
-            --secondary: #8a2be2;
-        }
-        
-        * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
-        }
-        
-        body {
-            background: #0a0a0a;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(34, 197, 94, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
-                radial-gradient(at 0% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%);
-            background-attachment: fixed;
-            color: #f8f8f8;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-            line-height: 1.6;
-        }
-
-        /* Background Orbs */
-        .bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.3;
-            animation: float 8s ease-in-out infinite;
-        }
-        .orb-1 { 
-            top: 10%; 
-            left: 10%; 
-            width: 300px; 
-            height: 300px; 
-            background: rgba(139, 92, 246, 0.4);
-            animation: float 10s ease-in-out infinite, pulse 4s ease-in-out infinite;
-        }
-        .orb-2 { 
-            bottom: 10%; 
-            right: 10%; 
-            width: 400px; 
-            height: 400px; 
-            background: rgba(34, 197, 94, 0.4); 
-            animation: float 12s ease-in-out infinite reverse, pulse 5s ease-in-out infinite; 
-            animation-delay: 2s; 
-        }
-        .orb-3 { 
-            top: 50%; 
-            left: 50%; 
-            transform: translate(-50%, -50%); 
-            width: 500px; 
-            height: 500px; 
-            background: rgba(59, 130, 246, 0.3); 
-            animation: float 15s ease-in-out infinite, pulse 6s ease-in-out infinite; 
-            animation-delay: 4s; 
-        }
-        .orb-4 {
-            top: 30%;
-            right: 20%;
-            width: 350px;
-            height: 350px;
-            background: rgba(236, 72, 153, 0.3);
-            animation: float 11s ease-in-out infinite, pulse 5s ease-in-out infinite;
-            animation-delay: 1s;
-        }
-        .orb-5 {
-            bottom: 30%;
-            left: 20%;
-            width: 280px;
-            height: 280px;
-            background: rgba(251, 191, 36, 0.25);
-            animation: float 13s ease-in-out infinite reverse, pulse 4.5s ease-in-out infinite;
-            animation-delay: 3s;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(30px, -40px) rotate(5deg); }
-            50% { transform: translate(-20px, -30px) rotate(-3deg); }
-            75% { transform: translate(-40px, 20px) rotate(4deg); }
-        }
-        
-        @keyframes pulse {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.1); }
-        }
-
-        /* Mobile optimizations - Fix flickering */
-        @media (max-width: 768px) {
-            body {
-                /* Remove fixed attachment on mobile - major cause of flickering */
-                background-attachment: scroll;
-                /* Simplify background on mobile */
-                background-image: 
-                    radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
-                    radial-gradient(at 50% 100%, rgba(34, 197, 94, 0.1) 0px, transparent 50%);
-            }
-            
-            /* Completely disable orb animations and reduce complexity */
-            .bg-orbs {
-                display: none;
-            }
-            
-            .orb {
-                animation: none !important;
-                opacity: 0;
-                display: none;
-            }
-        }
-
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
-        
-        /* Header */
-        header {
-            padding: 20px 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            background: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-        }
-        header.scrolled { background: rgba(10, 10, 10, 0.95); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); }
-        .header-content { display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: bold; color: #f8f8f8; text-decoration: none; }
-        .logo img { height: 40px; }
-        nav ul { display: flex; list-style: none; gap: 8px; }
-        nav a { color: #f8f8f8; text-decoration: none; font-weight: 600; padding: 10px 20px; border-radius: 12px; transition: all 0.3s; }
-        nav a:hover { color: var(--primary); background: rgba(34, 197, 94, 0.1); }
-        
-        /* Mobile Menu */
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: #f8f8f8;
-            font-size: 1.5rem;
-            cursor: pointer;
-            padding: 8px;
-        }
-        
-        @media (max-width: 1200px) {
-            nav ul { gap: 4px; }
-            nav a { padding: 8px 12px; font-size: 0.9rem; }
-        }
-        
-        @media (max-width: 968px) {
-            .mobile-menu-btn { display: block; }
-            nav { position: fixed; top: 80px; left: 0; right: 0; background: rgba(10, 10, 10, 0.98); backdrop-filter: blur(20px); padding: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); transform: translateY(-100%); opacity: 0; transition: all 0.3s; pointer-events: none; }
-            nav.active { transform: translateY(0); opacity: 1; pointer-events: all; }
-            nav ul { flex-direction: column; gap: 8px; }
-            nav a { display: block; padding: 12px 20px; }
-        }
-
-        /* Hero */
-        .hero {
-            padding: 140px 0 60px;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .subtitle {
-            font-size: 1.25rem;
-            color: #a0a0a0;
-            margin-bottom: 2rem;
-            max-width: 900px;
-            line-height: 1.7;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .stat {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .stat:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-            box-shadow: 0 12px 40px rgba(34, 197, 94, 0.2);
-        }
-
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            line-height: 1;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: #707070;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* Content Sections */
-        section {
-            padding: 60px 0;
-            position: relative;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            font-weight: 900;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        h3 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin: 2rem 0 1rem;
-            letter-spacing: -0.01em;
-            color: var(--primary);
-        }
-
-        /* Cards */
-        .card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 2rem;
-            margin: 1.5rem 0;
-            transition: all 0.3s;
-        }
-
-        .card:hover {
-            border-color: rgba(34, 197, 94, 0.5);
-            box-shadow: 0 8px 32px rgba(34, 197, 94, 0.15);
-        }
-
-        /* Chain Grid */
-        .chain-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .chain-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 1.5rem;
-            transition: all 0.3s;
-        }
-
-        .chain-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-            box-shadow: 0 12px 40px rgba(34, 197, 94, 0.2);
-        }
-
-        .chain-card.live {
-            border-color: var(--primary);
-            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(26, 26, 26, 0.5) 100%);
-        }
-
-        .chain-card.pending {
-            border-color: #ffaa00;
-            background: linear-gradient(135deg, rgba(255, 170, 0, 0.1) 0%, rgba(26, 26, 26, 0.5) 100%);
-        }
-
-        .chain-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1rem;
-        }
-
-        .chain-name {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: var(--primary);
-        }
-
-        .status-badge {
-            font-size: 0.75rem;
-            padding: 0.4rem 1rem;
-            border-radius: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .status-live {
-            background: rgba(34, 197, 94, 0.2);
-            color: var(--primary);
-        }
-
-        .status-pending {
-            background: rgba(255, 170, 0, 0.2);
-            color: #ffaa00;
-        }
-
-        .chain-info {
-            font-size: 0.9rem;
-            color: #a0a0a0;
-            margin-bottom: 1rem;
-        }
-
-        .chain-details {
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .chain-detail {
-            font-size: 0.9rem;
-            color: #a0a0a0;
-            margin: 0.5rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .chain-detail::before {
-            content: '•';
-            color: var(--primary);
-            font-weight: bold;
-        }
-
-        /* Alert Box */
-        .alert {
-            background: rgba(255, 170, 0, 0.1);
-            border: 1px solid rgba(255, 170, 0, 0.3);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            color: #f8f8f8;
-        }
-
-        .alert strong {
-            color: #ffaa00;
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 14px 32px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: #000;
-            text-decoration: none;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.5);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            color: #f8f8f8;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--primary);
-            background: rgba(34, 197, 94, 0.1);
-            color: var(--primary);
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-
-        /* Code Blocks */
-        code {
-            font-family: 'Courier New', monospace;
-            background: rgba(0, 0, 0, 0.4);
-            padding: 0.25rem 0.5rem;
-            border-radius: 6px;
-            font-size: 0.85em;
-            color: var(--primary-light);
-        }
-
-        .contract-box {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin: 1rem 0;
-        }
-
-        .contract-label {
-            font-size: 0.85rem;
-            color: #707070;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.75rem;
-        }
-
-        .contract-value {
-            font-family: 'Courier New', monospace;
-            font-size: 0.95rem;
-            color: #f8f8f8;
-            word-break: break-all;
-        }
-
-        /* Tables */
-        table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            overflow: hidden;
-            margin: 2rem 0;
-        }
-
-        th {
-            background: rgba(34, 197, 94, 0.1);
-            padding: 1rem;
-            text-align: left;
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--primary);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        td {
-            padding: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            color: #a0a0a0;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        tr:hover {
-            background: rgba(34, 197, 94, 0.05);
-        }
-
-        .cost {
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        /* Roadmap */
-        .roadmap {
-            position: relative;
-            padding-left: 2rem;
-            margin: 2rem 0;
-        }
-
-        .roadmap::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(180deg, var(--primary) 0%, rgba(34, 197, 94, 0.2) 100%);
-            border-radius: 2px;
-        }
-
-        .roadmap-item {
-            position: relative;
-            margin-bottom: 2.5rem;
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            margin-left: 1.5rem;
-            transition: all 0.3s;
-        }
-
-        .roadmap-item:hover {
-            border-color: var(--primary);
-            transform: translateX(8px);
-            box-shadow: 0 8px 32px rgba(34, 197, 94, 0.2);
-        }
-
-        .roadmap-item::before {
-            content: '';
-            position: absolute;
-            left: -2.25rem;
-            top: 2rem;
-            width: 16px;
-            height: 16px;
-            background: #0a0a0a;
-            border: 3px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-        }
-
-        .roadmap-item.completed::before {
-            background: var(--primary);
-            border-color: var(--primary);
-            box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
-        }
-
-        .roadmap-item.current::before {
-            background: #ffaa00;
-            border-color: #ffaa00;
-            box-shadow: 0 0 12px rgba(255, 170, 0, 0.6);
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        .roadmap-phase {
-            font-size: 0.85rem;
-            color: #707070;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 0.5rem;
-        }
-
-        .roadmap-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .roadmap-desc {
-            color: #a0a0a0;
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        .roadmap-desc ul {
-            margin: 1rem 0;
-            padding-left: 1.5rem;
-        }
-
-        .roadmap-desc li {
-            margin: 0.75rem 0;
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(0, 0, 0, 0.5);
-            padding: 3rem 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            margin-top: 4rem;
-            text-align: center;
-        }
-
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        footer a:hover {
-            color: var(--primary-light);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            h2 { font-size: 2rem; }
-            .hero { padding: 120px 0 40px; }
-            .stats { grid-template-columns: 1fr; gap: 1rem; }
-            .chain-grid { grid-template-columns: 1fr; }
-            .roadmap { padding-left: 1.5rem; }
-            .btn-group { flex-direction: column; }
-            .btn { width: 100%; text-align: center; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<title>Development - ROOT5 Token Omnichain Architecture | 6 Blockchains</title>
+<meta name="description" content="ROOT5's multichain token: the Solana SPL token, the LayerZero OFT contracts on EVM chains, and the build roadmap.">
+<link rel="icon" href="/layers/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-    <div class="bg-orbs">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-        <div class="orb orb-4"></div>
-        <div class="orb orb-5"></div>
-    </div>
-
-    <header id="header">
-        <div class="container">
-            <div class="header-content">
-                <a href="/" class="logo">
-                    <img src="/layers/logo.jpg" alt="ROOT 5 DAO">
-                    <span>ROOT 5 DAO</span>
-                </a>
-                <button class="mobile-menu-btn" onclick="toggleMenu()">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <nav id="nav">
-                    <ul>
-                        <li><a href="/#buy">Token</a></li>
-                        <li><a href="/#community">Community</a></li>
-                        <li><a href="/pfp.html">PFP Gen</a></li>
-                        <li><a href="https://www.root5merch.com" target="_blank">Merch</a></li>
-                        <li><a href="/whitepaper">Whitepaper</a></li>
-                        <li><a href="/development">Development</a></li>
-                        <li><a href="https://bounty.root5dao.com" target="_blank">Bounty</a></li>
-                        <li><a href="https://bounty.root5dao.com/bounty-calendar" target="_blank">Calendar</a></li>
-                    </ul>
-                </nav>
-            </div>
+<body class="doc-page">
+<!-- Generated by tools/reskin_pages.py from the original page; text unchanged. -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/layers/logo.jpg" alt="">ROOT5 DAO</a>
+    <button class="menu-btn" data-menu="nav" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#world">World</a>
+      <a href="/#play">How to play</a>
+      <a href="/#characters">Characters</a>
+      <a href="/#dao">Treasury</a>
+      <a href="/#community">Earn</a>
+      <details class="nav-more">
+        <summary>Learn</summary>
+        <div class="nav-menu">
+          <a href="https://docs.root5dao.com/">Game docs<small>Lore, sprites, battles, economy</small></a>
+          <a href="/whitepaper">Whitepaper<small>The DAO, token and governance</small></a>
+          <a href="/development">Development<small>Multichain token and LayerZero contracts</small></a>
+          <a href="/layertest">Bridge<small>Community test of the omnichain bridge</small></a>
+          <a href="/#generator">PFP generator<small>Build your ROOT5 face, restyle it with AI</small></a>
+          <a href="/#found">Find us on<small>Listings and forum threads</small></a>
         </div>
-    </header>
+      </details>
+      <a class="btn btn-ghost btn-sm" href="https://app.root5dao.org">Open the App</a>
+      <a class="btn btn-primary btn-sm" href="/#buy">Buy ROOT5</a>
+    </nav>
+  </div>
+</header>
 
-    <div class="hero">
-        <div class="container">
-            <h1>ROOT5 Token Development</h1>
-            <p class="subtitle">Deflationary Multi Chain System: 1 billion ROOT5 on Solana, 500 million across 4 EVM chains (125M each) and TON Next. Strategic burn mechanisms targeting 800M final supply through 50% bridge burns, buybacks, and in-app burning.</p>
-            
-            <div class="stats">
+<main class="doc">
+  <section class="doc-hero">
+    <div class="wrap">
+      <div class="eyebrow">Development</div>
+      <h1>ROOT5 Token Development</h1>
+      <p class="lede">Deflationary Multi Chain System: 1 billion ROOT5 on Solana, 500 million across 4 EVM chains (125M each) and TON Next. Strategic burn mechanisms targeting 800M final supply through 50% bridge burns, buybacks, and in-app burning.</p>
+      <div class="stats">
                 <div class="stat">
                     <div class="stat-value">1.5B → 800M</div>
                     <div class="stat-label">Target Reduction</div>
@@ -710,15 +66,18 @@
                     <div class="stat-label">Complete</div>
                 </div>
             </div>
-        </div>
     </div>
+  </section>
+
+
+    
 
     <div class="container">
         
         <!-- Token Overview -->
         <section id="overview">
             <h2>Token Overview</h2>
-            <p style="color: #a0a0a0; font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">ROOT5 exists as a Multi Chain Token of 1.5 Billion SPL/EVM Tokens, enables cross-chain governance, trading and liquidity.</p>
+            <p>ROOT5 exists as a Multi Chain Token of 1.5 Billion SPL/EVM Tokens, enables cross-chain governance, trading and liquidity.</p>
 
             <div class="alert">
                 <strong>Supply Reduction Plan:</strong> Current supply of 1.5B will be reduced to 800M through strategic burning mechanisms including initial 50% burn on Solana→EVM swaps, buybacks, and in-app burning features.
@@ -726,19 +85,19 @@
 
             <h3>Token Distribution</h3>
             <div class="card">
-                <ul style="list-style: none; padding: 0;">
-                    <li style="margin: 1rem 0; font-size: 1.2rem;"><strong>☀️ Solana SPL: 1,000,000,000 ROOT5</strong></li>
-                    <li style="margin: 0.75rem 0 0.75rem 1.5rem; color: #a0a0a0;">Purpose: DAO governance, meme voting, TCG Generation</li>
+                <ul>
+                    <li><strong>☀️ Solana SPL: 1,000,000,000 ROOT5</strong></li>
+                    <li>Purpose: DAO governance, meme voting, TCG Generation</li>
                     
-                    <li style="margin: 2rem 0 1rem 0; font-size: 1.2rem;"><strong>⛓️ Omnichain OFT: 500,000,000 ROOT5</strong></li>
-                    <li style="margin: 0.75rem 0; padding-left: 1.5rem; color: #a0a0a0;">🟡 BSC: 125,000,000 ROOT5</li>
-                    <li style="margin: 0.75rem 0; padding-left: 1.5rem; color: #a0a0a0;">🔷 Ethereum: 125,000,000 ROOT5</li>
-                    <li style="margin: 0.75rem 0; padding-left: 1.5rem; color: #a0a0a0;">🔵 Arbitrum: 125,000,000 ROOT5</li>
-                    <li style="margin: 0.75rem 0; padding-left: 1.5rem; color: #a0a0a0;">🟦 Base: 125,000,000 ROOT5</li>
-                    <li style="margin: 1rem 0 0 1.5rem; color: #a0a0a0;">Purpose: Cross-chain trading, DeFi, Governance, TCG Generation</li>
+                    <li><strong>⛓️ Omnichain OFT: 500,000,000 ROOT5</strong></li>
+                    <li>🟡 BSC: 125,000,000 ROOT5</li>
+                    <li>🔷 Ethereum: 125,000,000 ROOT5</li>
+                    <li>🔵 Arbitrum: 125,000,000 ROOT5</li>
+                    <li>🟦 Base: 125,000,000 ROOT5</li>
+                    <li>Purpose: Cross-chain trading, DeFi, Governance, TCG Generation</li>
                     
-                    <li style="margin: 2rem 0 1rem 0; font-size: 1.2rem;"><strong>💎 TON: Shared from EVM Pool</strong></li>
-                    <li style="margin: 0.5rem 0 0 1.5rem; color: #a0a0a0;">Bridge pending Q1 2025 (LayerZero tooling)</li>
+                    <li><strong>💎 TON: Shared from EVM Pool</strong></li>
+                    <li>Bridge pending Q1 2025 (LayerZero tooling)</li>
                 </ul>
             </div>
 
@@ -748,22 +107,22 @@
 
             <h3>Supply Reduction Strategy</h3>
             <div class="card">
-                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;"><strong>Goal: Reduce from 1.5B to 800M total supply</strong></p>
+                <p><strong>Goal: Reduce from 1.5B to 800M total supply</strong></p>
                 
-                <div style="background: rgba(34, 197, 94, 0.1); padding: 2rem; border-radius: 12px; margin: 1.5rem 0; border: 1px solid rgba(34, 197, 94, 0.3);">
-                    <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary);">Target: 800,000,000 ROOT5</div>
-                    <div style="color: #a0a0a0; font-size: 1.1rem;">↓ 46.7% reduction from current supply</div>
-                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                        <div style="color: #a0a0a0; font-size: 1rem;">Solana: 1B → 600M (60% burn)</div>
-                        <div style="color: #a0a0a0; font-size: 1rem; margin-top: 0.5rem;">EVM: 500M → 200M (30% burn)</div>
+                <div>
+                    <div>Target: 800,000,000 ROOT5</div>
+                    <div>↓ 46.7% reduction from current supply</div>
+                    <div>
+                        <div>Solana: 1B → 600M (60% burn)</div>
+                        <div>EVM: 500M → 200M (30% burn)</div>
                     </div>
                 </div>
 
-                <p style="margin: 2rem 0 1.5rem; font-size: 1.1rem;"><strong>Burning Mechanisms:</strong></p>
+                <p><strong>Burning Mechanisms:</strong></p>
                 
-                <div style="margin: 1.5rem 0; padding: 1.5rem; background: rgba(255, 255, 255, 0.05); border-left: 4px solid var(--primary); border-radius: 8px;">
-                    <div style="font-weight: 700; margin-bottom: 1rem; color: var(--primary); font-size: 1.1rem;">🔥 1. Solana → EVM Centralized Swap V1 (50% Burn)</div>
-                    <ul style="margin: 1rem 0; padding-left: 1.5rem; color: #a0a0a0; line-height: 1.8;">
+                <div>
+                    <div>🔥 1. Solana → EVM Centralized Swap V1 (50% Burn)</div>
+                    <ul>
                         <li>Users send Solana ROOT5 to centralized swap address</li>
                         <li>System automatically burns 50% of deposited tokens</li>
                         <li>Original deposit swapped 1:1 to EVM ROOT5 on chosen chain</li>
@@ -774,9 +133,9 @@
                     </ul>
                 </div>
 
-                <div style="margin: 1.5rem 0; padding: 1.5rem; background: rgba(255, 255, 255, 0.05); border-left: 4px solid var(--primary); border-radius: 8px;">
-                    <div style="font-weight: 700; margin-bottom: 1rem; color: var(--primary); font-size: 1.1rem;">💰 2. Token Buybacks</div>
-                    <ul style="margin: 1rem 0; padding-left: 1.5rem; color: #a0a0a0; line-height: 1.8;">
+                <div>
+                    <div>💰 2. Token Buybacks</div>
+                    <ul>
                         <li>Merch uses DAO revenue to buy tokens from market</li>
                         <li>Purchased tokens sent to burn address</li>
                         <li>Regular buyback events to reduce supply</li>
@@ -784,9 +143,9 @@
                     </ul>
                 </div>
 
-                <div style="margin: 1.5rem 0; padding: 1.5rem; background: rgba(255, 255, 255, 0.05); border-left: 4px solid var(--primary); border-radius: 8px;">
-                    <div style="font-weight: 700; margin-bottom: 1rem; color: var(--primary); font-size: 1.1rem;">🎮 3. In-App Burning Mechanisms</div>
-                    <ul style="margin: 1rem 0; padding-left: 1.5rem; color: #a0a0a0; line-height: 1.8;">
+                <div>
+                    <div>🎮 3. In-App Burning Mechanisms</div>
+                    <ul>
                         <li>Burn tokens to vote on proposals (In Development)</li>
                         <li>Burn tokens for premium features (AI PFP generator)</li>
                         <li>Burn tokens to boost proposal visibility</li>
@@ -795,20 +154,20 @@
                     </ul>
                 </div>
 
-                <p style="margin-top: 2rem; color: #a0a0a0; font-size: 1rem; line-height: 1.7;">
-                    <strong style="color: var(--primary);">Timeline:</strong> Supply reduction will occur organically as mechanisms are adopted by the community. All burns are permanent and verifiable on-chain.
+                <p>
+                    <strong>Timeline:</strong> Supply reduction will occur organically as mechanisms are adopted by the community. All burns are permanent and verifiable on-chain.
                 </p>
             </div>
 
             <h3>Key Features</h3>
             <div class="card">
-                <ul style="list-style: none; padding: 0;">
-                    <li style="margin: 1rem 0; font-size: 1.05rem;">🔥 <strong>Deflationary:</strong> Supply actively reducing to 800M target</li>
-                    <li style="margin: 1rem 0; font-size: 1.05rem;">⛓️ <strong>Dual System:</strong> Cross Chain for governance (Solana) and DEX trading (EVM)</li>
-                    <li style="margin: 1rem 0; font-size: 1.05rem;">🔄 <strong>EVM Bridging:</strong> LayerZero V2 burn-and-mint mechanism (live)</li>
-                    <li style="margin: 1rem 0; font-size: 1.05rem;">🛡️ <strong>Security:</strong> Multi-DVN validation, no centralized control</li>
-                    <li style="margin: 1rem 0; font-size: 1.05rem;">🌉 <strong>Future Bridge:</strong> OFT Store for Solana ↔ EVM</li>
-                    <li style="margin: 1rem 0; font-size: 1.05rem;">🌉 <strong>Future Bridge:</strong> OFT Bridge for TON ↔ EVM</li>
+                <ul>
+                    <li>🔥 <strong>Deflationary:</strong> Supply actively reducing to 800M target</li>
+                    <li>⛓️ <strong>Dual System:</strong> Cross Chain for governance (Solana) and DEX trading (EVM)</li>
+                    <li>🔄 <strong>EVM Bridging:</strong> LayerZero V2 burn-and-mint mechanism (live)</li>
+                    <li>🛡️ <strong>Security:</strong> Multi-DVN validation, no centralized control</li>
+                    <li>🌉 <strong>Future Bridge:</strong> OFT Store for Solana ↔ EVM</li>
+                    <li>🌉 <strong>Future Bridge:</strong> OFT Bridge for TON ↔ EVM</li>
                 </ul>
             </div>
         </section>
@@ -918,39 +277,39 @@
         <!-- Bridge Mechanics - Condensed for space -->
         <section id="bridges">
             <h2>Bridge Mechanics</h2>
-            <p style="color: #a0a0a0; font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">ROOT5 uses different bridging mechanisms depending on the ecosystem. Understanding how tokens move between chains is crucial to address concerns about "minting" functions.</p>
+            <p>ROOT5 uses different bridging mechanisms depending on the ecosystem. Understanding how tokens move between chains is crucial to address concerns about "minting" functions.</p>
 
             <h3>EVM ↔ EVM Bridges (Currently Live)</h3>
             <div class="card">
-                <p style="margin-bottom: 1.5rem; color: #a0a0a0;"><strong>How it works:</strong> LayerZero V2 Omnichain Fungible Token (OFT) standard</p>
+                <p><strong>How it works:</strong> LayerZero V2 Omnichain Fungible Token (OFT) standard</p>
                 
-                <div style="background: rgba(34, 197, 94, 0.05); padding: 2rem; border-radius: 12px; margin: 1.5rem 0;">
-                    <div style="text-align: center; margin-bottom: 1.5rem; color: var(--primary); font-weight: 700; font-size: 1.1rem;">Bridge Flow</div>
-                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-                        <div style="flex: 1; min-width: 150px; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; text-align: center;">
-                            <div style="font-weight: 700; margin-bottom: 0.5rem;">1. Initiate</div>
-                            <div style="font-size: 0.85rem; color: #a0a0a0;">Send 100 ROOT5</div>
+                <div>
+                    <div>Bridge Flow</div>
+                    <div>
+                        <div>
+                            <div>1. Initiate</div>
+                            <div>Send 100 ROOT5</div>
                         </div>
-                        <div style="color: var(--primary); font-size: 1.5rem;">→</div>
-                        <div style="flex: 1; min-width: 150px; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; text-align: center;">
-                            <div style="font-weight: 700; margin-bottom: 0.5rem;">2. Burn</div>
-                            <div style="font-size: 0.85rem; color: #a0a0a0;">Burn on source</div>
+                        <div>→</div>
+                        <div>
+                            <div>2. Burn</div>
+                            <div>Burn on source</div>
                         </div>
-                        <div style="color: var(--primary); font-size: 1.5rem;">→</div>
-                        <div style="flex: 1; min-width: 150px; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; text-align: center;">
-                            <div style="font-weight: 700; margin-bottom: 0.5rem;">3. Verify</div>
-                            <div style="font-size: 0.85rem; color: #a0a0a0;">DVN confirms</div>
+                        <div>→</div>
+                        <div>
+                            <div>3. Verify</div>
+                            <div>DVN confirms</div>
                         </div>
-                        <div style="color: var(--primary); font-size: 1.5rem;">→</div>
-                        <div style="flex: 1; min-width: 150px; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; text-align: center;">
-                            <div style="font-weight: 700; margin-bottom: 0.5rem;">4. Mint</div>
-                            <div style="font-size: 0.85rem; color: #a0a0a0;">Mint on destination</div>
+                        <div>→</div>
+                        <div>
+                            <div>4. Mint</div>
+                            <div>Mint on destination</div>
                         </div>
                     </div>
                 </div>
 
-                <p style="margin-top: 2rem; font-size: 1.1rem;"><strong>LayerZero DVN Security:</strong></p>
-                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: #a0a0a0; line-height: 1.8;">
+                <p><strong>LayerZero DVN Security:</strong></p>
+                <ul>
                     <li>Tokens sent between chains are burnt/minted through LayerZero Messaging</li>
                     <li>Multiple independent DVNs verify every burn</li>
                     <li>Total supply across ALL chains always remains 500M</li>
@@ -958,7 +317,7 @@
                     <li>LayerZero V2 battle-tested with billions in TVL</li>
                 </ul>
 
-                <p style="margin-top: 1.5rem; color: #a0a0a0;"><strong>Cost:</strong> <span style="color: var(--primary); font-weight: 700;">$0.1-$5</span> per bridge depending on destination chain gas fees</p>
+                <p><strong>Cost:</strong> <span>$0.1-$5</span> per bridge depending on destination chain gas fees</p>
             </div>
         </section>
 
@@ -1072,40 +431,40 @@
             </div>
             <div class="contract-box">
                 <div class="contract-label">Trading</div>
-                <div class="contract-value" style="font-family: inherit;">
-                    <a href="https://pump.fun" target="_blank" style="color: var(--primary);">Pump.fun</a> • 
-                    <a href="https://dexscreener.com/solana/basucpi8m39rs5chbuosta78bptcrjzy2ad6nj2vww6z" target="_blank" style="color: var(--primary);">DexScreener</a>
+                <div class="contract-value">
+                    <a href="https://pump.fun">Pump.fun</a> • 
+                    <a href="https://dexscreener.com/solana/basucpi8m39rs5chbuosta78bptcrjzy2ad6nj2vww6z">DexScreener</a>
                 </div>
             </div>
 
-            <h3 style="margin-top: 2.5rem;">BSC Omnichain OFT</h3>
+            <h3>BSC Omnichain OFT</h3>
             <div class="contract-box">
                 <div class="contract-label">Contract Address</div>
                 <div class="contract-value">0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e</div>
-                <div style="margin-top: 0.75rem;">
-                    <a href="https://bscscan.com/address/0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e" target="_blank" style="color: var(--primary);">View on BscScan →</a>
+                <div>
+                    <a href="https://bscscan.com/address/0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e">View on BscScan →</a>
                 </div>
             </div>
 
-            <h3 style="margin-top: 2.5rem;">Ethereum Omnichain OFT</h3>
+            <h3>Ethereum Omnichain OFT</h3>
             <div class="contract-box">
                 <div class="contract-label">Contract Address</div>
                 <div class="contract-value">0xC1b958dDf560AB592831b65dFC6a7f63b2EFe07E</div>
-                <div style="margin-top: 0.75rem;">
-                    <a href="https://etherscan.io/address/0xC1b958dDf560AB592831b65dFC6a7f63b2EFe07E" target="_blank" style="color: var(--primary);">View on Etherscan →</a>
+                <div>
+                    <a href="https://etherscan.io/address/0xC1b958dDf560AB592831b65dFC6a7f63b2EFe07E">View on Etherscan →</a>
                 </div>
             </div>
 
-            <h3 style="margin-top: 2.5rem;">LayerZero Configuration</h3>
+            <h3>LayerZero Configuration</h3>
             <div class="contract-box">
                 <div class="contract-label">Owner/Delegate</div>
                 <div class="contract-value">0x4b5de5b202123CE3510EFc51D43ffB5b9D4e67A3</div>
             </div>
             <div class="contract-box">
                 <div class="contract-label">DVNs (Decentralized Verifier Networks)</div>
-                <div class="contract-value" style="font-family: inherit; font-size: 0.85rem;">
-                    <div style="margin: 0.5rem 0;">LayerZero DVN: <code>0xD56e4eAb23cb81f43168F9F45211Eb027b9aC7cc</code></div>
-                    <div style="margin: 0.5rem 0;">Google Cloud DVN: <code>0xfD6865c841c2d64565562fCc7e05e619A30615f0</code></div>
+                <div class="contract-value">
+                    <div>LayerZero DVN: <code>0xD56e4eAb23cb81f43168F9F45211Eb027b9aC7cc</code></div>
+                    <div>Google Cloud DVN: <code>0xfD6865c841c2d64565562fCc7e05e619A30615f0</code></div>
                 </div>
             </div>
         </section>
@@ -1115,8 +474,8 @@
             <h2>Current Status</h2>
 
             <div class="card">
-                <h3 style="margin-top: 0; color: var(--primary);">✅ Completed (80%)</h3>
-                <ul style="color: #a0a0a0; margin: 1rem 0; padding-left: 1.5rem; line-height: 1.8;">
+                <h3>✅ Completed (80%)</h3>
+                <ul>
                     <li>Solana SPL token live and trading (1B supply)</li>
                     <li>All EVM contracts deployed (500M total)</li>
                     <li>EVM bridging fully operational (4 chains)</li>
@@ -1126,8 +485,8 @@
             </div>
 
             <div class="card">
-                <h3 style="margin-top: 0; color: #ffaa00;">🔄 In Progress</h3>
-                <ul style="color: #a0a0a0; margin: 1rem 0; padding-left: 1.5rem; line-height: 1.8;">
+                <h3>🔄 In Progress</h3>
+                <ul>
                     <li>Contract verification on block explorers</li>
                     <li>CoinGecko and CoinMarketCap submissions</li>
                     <li>Community education on bridge mechanics</li>
@@ -1135,8 +494,8 @@
             </div>
 
             <div class="card">
-                <h3 style="margin-top: 0; color: var(--secondary);">⏳ Pending (Q1-Q2 2025)</h3>
-                <ul style="color: #a0a0a0; margin: 1rem 0; padding-left: 1.5rem; line-height: 1.8;">
+                <h3>⏳ Pending (Q1-Q2 2025)</h3>
+                <ul>
                     <li>TON bridge configuration (awaiting LayerZero)</li>
                     <li>OFT Store for Solana ↔ EVM bridging</li>
                     <li>Complete 6-chain ecosystem launch</li>
@@ -1145,45 +504,53 @@
         </section>
     </div>
 
-    <footer>
-        <p style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary);">ROOT5 DAO</p>
-        <p style="color: #a0a0a0; margin-bottom: 1.5rem; font-size: 1rem;">
-            Omnichain Token Development • LayerZero V2 + Solana SPL
-        </p>
-        <p style="color: #707070; font-size: 0.9rem;">
-            <a href="/">Home</a> • 
-            <a href="https://bounty.root5dao.com">Bounty</a> • 
-            <a href="https://www.root5merch.com">Merch</a> • 
-            <a href="https://docs.layerzero.network/" target="_blank">LayerZero</a>
-        </p>
-        <p style="margin-top: 1.5rem; color: #707070; font-size: 0.85rem;">
-            1.5B Total Supply: 1B Solana SPL + 500M EVM OFT
-        </p>
-        <p style="margin-top: 0.5rem; color: #707070; font-size: 0.85rem;">
-            © 2025 ROOT 5 DAO. All rights reserved. • Built on Solana • Powered by Community
-        </p>
-    </footer>
+    
+</main>
 
-    <script>
-        function toggleMenu() {
-            const nav = document.getElementById('nav');
-            nav.classList.toggle('active');
-        }
-        
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                const nav = document.getElementById('nav');
-                nav.classList.remove('active');
-            });
-        });
-        
-        // Header scroll effect
-        window.addEventListener('scroll', function() {
-            const header = document.getElementById('header');
-            if (window.scrollY > 20) header.classList.add('scrolled');
-            else header.classList.remove('scrolled');
-        });
-    </script>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/"><img src="/layers/logo.jpg" alt="">ROOT5 DAO</a>
+        <p class="muted" style="margin-top:12px">Get the weekly treasury report and game news by email.</p>
+        <form class="signup" data-signup novalidate>
+          <label for="signup-email" class="muted" style="position:absolute;left:-9999px">Email</label>
+          <input id="signup-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+          <div class="signup-msg muted" role="status" style="flex-basis:100%"></div>
+        </form>
+      </div>
+      <div><h4>Project</h4><ul>
+        <li><a href="https://app.root5dao.org">App</a></li>
+        <li><a href="/whitepaper">Whitepaper</a></li>
+        <li><a href="https://docs.root5dao.com/">Game docs</a></li>
+        <li><a href="/development">Development</a></li>
+        <li><a href="/layertest">Bridge test</a></li>
+        <li><a href="https://bounty.root5dao.com">Bounties</a></li>
+        <li><a href="https://bounty.root5dao.com/bounty-calendar">Calendar</a></li>
+      </ul></div>
+      <div><h4>Community</h4><ul>
+        <li><a href="https://t.me/root5portal">Telegram</a></li>
+        <li><a href="https://x.com/i/communities/1986508224624009710">X Community</a></li>
+        <li><a href="https://www.reddit.com/r/root5dao/">Reddit</a></li>
+        <li><a href="https://www.tiktok.com/@root5daocom">TikTok</a></li>
+        <li><a href="https://instagram.com/root5daocom">Instagram</a></li>
+      </ul></div>
+      <div><h4>Token</h4><ul>
+        <li><a href="/#buy">Buy ROOT5</a></li>
+        <li><a href="https://dexscreener.com/solana/basucpi8m39rs5chbuosta78bptcrjzy2ad6nj2vww6z">Chart</a></li>
+        <li><a href="https://solscan.io/account/7qcxTk4kGdiGUxD7T59tQygJToe4rC4F7GyTTyYYyPMK">Treasury vault</a></li>
+        <li><a href="/pfp.html">PFP generator</a></li>
+        <li><a href="https://www.root5merch.com">Merch</a></li>
+        <li><a href="/#found">Find us on</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 ROOT5 DAO · Built on Solana · Community run · No ICO, fair launch</span>
+      <span>ROOT5 is a community token with no promise of value or returns. Nothing on this site is financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
