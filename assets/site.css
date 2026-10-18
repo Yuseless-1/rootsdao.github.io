@@ -284,6 +284,34 @@ footer { border-top: 1px solid var(--line); padding-block: 56px 40px; background
 .facts div { padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); border-top: 3px solid var(--aether); background: var(--bg-raised); display: flex; flex-direction: column; gap: 8px; }
 .facts p { color: var(--muted); font-size: .95rem; }
 
+/* Learn menu */
+.nav-more { position: relative; }
+.nav-more summary { list-style: none; cursor: pointer; font-weight: 500; font-size: 0.98rem; color: var(--fg); }
+.nav-more summary::-webkit-details-marker { display: none; }
+.nav-more summary::after { content: " ▾"; color: var(--muted); font-size: .8em; }
+.nav-more[open] summary, .nav-more summary:hover { color: var(--aether); }
+.nav-menu { position: absolute; top: calc(100% + 14px); right: -12px; width: 290px; padding: 8px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: #111113; box-shadow: 0 18px 48px rgba(0,0,0,.6); display: flex; flex-direction: column; z-index: 30; }
+.nav-menu a { padding: 10px 12px; border-radius: 8px; display: flex; flex-direction: column; }
+.nav-menu a:hover { background: rgba(34, 197, 94, 0.08); }
+.nav-menu small { color: var(--muted); font-size: .8rem; font-weight: 400; }
+@media (max-width: 860px) {
+  .nav-more summary { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .nav-menu { position: static; width: auto; box-shadow: none; border: 0; background: transparent; padding: 0 0 0 12px; }
+  .nav-menu a { border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 0; }
+}
+.anchor { display: block; position: relative; top: -80px; visibility: hidden; }
+
+/* Find us on */
+.platforms { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.platforms a { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-raised);
+  color: var(--fg); text-decoration: none; transition: border-color .15s ease, transform .15s ease; min-width: 0; }
+.platforms a:hover { border-color: var(--aether); transform: translateY(-2px); }
+.platforms .logo { height: 64px; border-radius: 8px; background: #1c1c20; display: grid; place-items: center; padding: 10px; margin-bottom: 8px; }
+.platforms .logo img { max-height: 44px; max-width: 100%; object-fit: contain; }
+.platforms b { font-size: 1rem; }
+.platforms span:last-child { font-size: .85rem; color: var(--muted); }
+
 /* Jupiter plugin theme (RGB triplets) */
 :root { --jupiter-plugin-primary: 34, 197, 94; --jupiter-plugin-background: 10, 10, 10; --jupiter-plugin-primaryText: 248, 248, 248;
   --jupiter-plugin-warning: 251, 191, 36; --jupiter-plugin-interactive: 24, 24, 27; --jupiter-plugin-module: 18, 18, 20; }

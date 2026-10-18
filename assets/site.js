@@ -34,6 +34,7 @@ function toast(text) {
 }
 
 document.addEventListener("click", async (e) => {
+  document.querySelectorAll("details.nav-more[open]").forEach((d) => { if (!d.contains(e.target) || e.target.closest(".nav-menu a")) d.open = false; });
   const menu = e.target.closest("[data-menu]");
   if (menu) {
     const nav = document.getElementById(menu.dataset.menu);

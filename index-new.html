@@ -31,7 +31,16 @@
       <a href="#characters">Characters</a>
       <a href="#dao">Treasury</a>
       <a href="#community">Earn</a>
-      <a href="https://docs.root5dao.com/">Docs</a>
+      <details class="nav-more">
+        <summary>Learn</summary>
+        <div class="nav-menu">
+          <a href="https://docs.root5dao.com/">Game docs<small>Lore, sprites, battles, economy</small></a>
+          <a href="/whitepaper">Whitepaper<small>The DAO, token and governance</small></a>
+          <a href="/development">Development<small>Multichain token and LayerZero contracts</small></a>
+          <a href="/layertest">Bridge<small>Community test of the omnichain bridge</small></a>
+          <a href="#found">Find us on<small>Listings and forum threads</small></a>
+        </div>
+      </details>
       <a class="btn btn-ghost btn-sm" href="https://app.root5dao.org">Open the App</a>
       <a class="btn btn-primary btn-sm" href="#buy">Buy ROOT5</a>
     </nav>
@@ -179,7 +188,8 @@
     </div>
   </section>
 
-  <!-- Buy -->
+  <!-- Buy (#token is the old home page's anchor for this section) -->
+  <span id="token" class="anchor" aria-hidden="true"></span>
   <section id="buy" class="band" aria-labelledby="buy-h">
     <div class="wrap">
       <div class="section-head">
@@ -240,7 +250,29 @@
     </div>
   </section>
 
-  <section id="dao" class="band" aria-labelledby="dao-h">
+  <!-- Find us on: third-party listings and forum threads, carried over from the old home page -->
+  <section id="found" class="band" aria-labelledby="found-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">About us elsewhere</div>
+        <h2 id="found-h">Find us on</h2>
+        <p class="lede">ROOT5 DAO's listings and discussion threads on other sites. Read what others have written about us.</p>
+      </div>
+      <div class="platforms">
+        <a href="https://bitcointalk.org/index.php?topic=5565567.msg66053550#msg66053550"><span class="logo"><img src="/layers/bitcointalk-logo.png" alt="" loading="lazy"></span><b>BitcoinTalk</b><span>Announcement thread</span></a>
+        <a href="https://www.rugfreecoins.com/coin-details/32452"><span class="logo"><img src="/layers/rugfree-logo.svg" alt="" loading="lazy"></span><b>RugFreeCoins</b><span>Project listing</span></a>
+        <a href="https://www.coinscope.co/coin/root5"><span class="logo"><img src="/layers/coinscope-logo.webp" alt="" loading="lazy"></span><b>Coinscope</b><span>Listing and tracking</span></a>
+        <a href="https://airdrops.io/root5-dao/"><span class="logo"><img src="/layers/airdropsio-logo.jpg" alt="" loading="lazy"></span><b>Airdrops.io</b><span>Airdrop listing</span></a>
+        <a href="https://www.freshcoins.io/coins/root5-dao"><span class="logo"><img src="/layers/freshcoins-logo.png" alt="" loading="lazy"></span><b>FreshCoins</b><span>New coin listing</span></a>
+        <a href="https://cointoplist.net/coin/Root5-DAO"><span class="logo"><img src="/layers/cointoplist-logo.png" alt="" loading="lazy"></span><b>CoinTopList</b><span>Rankings</span></a>
+        <a href="https://coincatapult.com/coin/root5-dao-root5"><span class="logo"><img src="/layers/coincatapult-logo.png" alt="" loading="lazy"></span><b>CoinCatapult</b><span>Listing</span></a>
+        <a href="https://dexscreener.com/solana/basucpi8m39rs5chbuosta78bptcrjzy2ad6nj2vww6z"><span class="logo"><img src="/layers/dexscrennerbutton.png" alt="" loading="lazy"></span><b>DexScreener</b><span>Live chart</span></a>
+        <a href="https://pump.fun/coin/AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump"><span class="logo"><img src="/layers/pumpfunbutton.png" alt="" loading="lazy"></span><b>pump.fun</b><span>Launch page</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="dao" aria-labelledby="dao-h">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Treasury &amp; governance</div>
@@ -266,7 +298,8 @@
     </div>
   </section>
 
-  <section id="community" aria-labelledby="earn-h">
+  <span id="socials" class="anchor" aria-hidden="true"></span>
+  <section id="community" class="band" aria-labelledby="earn-h">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Community</div>
@@ -286,7 +319,7 @@
     </div>
   </section>
 
-  <section class="band" aria-labelledby="road-h">
+  <section aria-labelledby="road-h">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Roadmap</div>
@@ -326,7 +359,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="merch-h">
+  <section class="band" aria-labelledby="merch-h">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Merch</div>
@@ -358,8 +391,10 @@
       </div>
       <div><h4>Project</h4><ul>
         <li><a href="https://app.root5dao.org">App</a></li>
-        <li><a href="/whitepaper.html">Whitepaper</a></li>
+        <li><a href="/whitepaper">Whitepaper</a></li>
         <li><a href="https://docs.root5dao.com/">Game docs</a></li>
+        <li><a href="/development">Development</a></li>
+        <li><a href="/layertest">Bridge test</a></li>
         <li><a href="https://bounty.root5dao.com">Bounties</a></li>
         <li><a href="https://bounty.root5dao.com/bounty-calendar">Calendar</a></li>
       </ul></div>
@@ -376,6 +411,7 @@
         <li><a href="https://solscan.io/account/7qcxTk4kGdiGUxD7T59tQygJToe4rC4F7GyTTyYYyPMK">Treasury vault</a></li>
         <li><a href="/pfp.html">PFP generator</a></li>
         <li><a href="https://www.root5merch.com">Merch</a></li>
+        <li><a href="#found">Find us on</a></li>
       </ul></div>
     </div>
     <div class="legal">
