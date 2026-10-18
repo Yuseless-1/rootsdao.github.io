@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ROOT5 DAO — The Fifth Root</title>
-<meta name="description" content="ROOT5 DAO is a community-run project on Solana: a public treasury with a 30-day time lock, holder governance, community rewards, and The Fifth Root trading card game.">
+<meta name="description" content="The Fifth Root is a game-fi world on Solana: grow sprites from seeds, capture them into cards, guard your guild village and take the flag. Fair launch on pump.fun, no ICO, public DAO treasury.">
 <meta property="og:title" content="ROOT5 DAO — The Fifth Root">
-<meta property="og:description" content="Community-run on Solana. Public treasury, holder governance, and a trading card game grown from the Tree of Life.">
-<meta property="og:image" content="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/root/warrior/root-warrior.webp">
+<meta property="og:description" content="Grow a sprite. Guard your village. Take the flag. A game-fi world on Solana with a public, time-locked DAO treasury.">
+<meta property="og:image" content="https://cdn.root5dao.com/sites/root5dao-com/art/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/layers/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.root5dao.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700;800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<script src="https://plugin.jup.ag/plugin-v1.js" data-preload defer></script>
 </head>
 <body>
 
@@ -22,98 +24,217 @@
     <a class="brand" href="/"><img src="/layers/logo.jpg" alt="">ROOT5 DAO</a>
     <button class="menu-btn" data-menu="nav" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#game">The Game</a>
-      <a href="#dao">Treasury &amp; Votes</a>
+      <a href="#world">World</a>
+      <a href="#play">How to play</a>
+      <a href="#characters">Characters</a>
+      <a href="#dao">Treasury</a>
       <a href="#community">Earn</a>
-      <a href="#token">Token</a>
       <a href="https://docs.root5dao.com/">Docs</a>
-      <a href="/whitepaper.html">Whitepaper</a>
-      <a class="btn btn-primary btn-sm" href="https://app.root5dao.org">Open the App</a>
+      <a class="btn btn-ghost btn-sm" href="https://app.root5dao.org">Open the App</a>
+      <a class="btn btn-primary btn-sm" href="#buy">Buy ROOT5</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <!-- Hero: the world from the game-center mockup, with the 3D-rendered Root and Rooth -->
+  <section class="hero hero-world">
+    <img class="hero-bg" src="https://cdn.root5dao.com/sites/root5dao-com/art/hero-world.webp" srcset="https://cdn.root5dao.com/sites/root5dao-com/art/hero-world-800.webp 800w, https://cdn.root5dao.com/sites/root5dao-com/art/hero-world.webp 1536w" sizes="100vw" alt="" fetchpriority="high">
     <div class="wrap hero-grid">
       <figure class="hero-figure" style="margin:0">
-        <img src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/root/warrior/root-warrior.webp" alt="Root, a Ground Guild warrior in gold and green leaf armour" width="900" height="1200">
+        <img src="https://cdn.root5dao.com/sites/root5dao-com/art/pt-root-warrior.webp" alt="Root, a warrior in gold and green leaf armour" width="239" height="600">
       </figure>
       <div class="hero-copy">
-        <div class="eyebrow">Community-run on Solana</div>
-        <h1>ROOT5 DAO</h1>
-        <p class="hero-quote">“From the roots of all things, life branches outward.”</p>
-        <p class="lede">A public treasury anyone can audit, a community that earns for showing up, and The Fifth Root, a trading card game grown from the Tree of Life.</p>
+        <div class="eyebrow">The Fifth Root · game-fi on Solana</div>
+        <h1>Grow a sprite.<br>Guard your village.<br>Take the flag.</h1>
+        <p class="lede">Plant a seed, raise it into a sprite and capture it into a card. Call it out in battle, quest from your guild village up to the Aether, and raid the other villages for their flags.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://pump.fun/coin/AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Get ROOT5</a>
-          <a class="btn btn-ghost" href="https://t.me/root5portal">Join the Telegram</a>
+          <a class="btn btn-primary" href="#buy">Buy ROOT5</a>
+          <a class="btn btn-ghost" href="https://docs.root5dao.com/">Read the game docs</a>
+        </div>
+        <div class="ticker" data-ticker aria-live="polite">
+          <div><span>Price</span><b data-t="price">—</b></div>
+          <div><span>Market cap</span><b data-t="mcap">—</b></div>
+          <div><span>Bonding curve</span><b data-t="curve">—</b></div>
         </div>
       </div>
       <figure class="hero-figure" style="margin:0">
-        <img src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/rooth/warrior/rooth-warrior.webp" alt="Rooth, a warrior in golden armour with long green hair" width="900" height="1200">
+        <img src="https://cdn.root5dao.com/sites/root5dao-com/art/pt-roothi-warrior.webp" alt="Rooth, a warrior in golden armour with long green hair" width="239" height="600">
       </figure>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="pillars-h">
+  <!-- No ICO strip, high on the page because it's the first question new holders ask -->
+  <section class="fair-strip" aria-label="Launch facts">
+    <div class="wrap fair-row">
+      <span><b>No ICO</b> · no presale, no private round</span>
+      <span><b>Fair launch</b> on pump.fun</span>
+      <span><b>Freely tradeable</b> from day one</span>
+      <span><b>Mint &amp; freeze</b> authority disabled</span>
+      <a href="#fair">The details →</a>
+    </div>
+  </section>
+
+  <!-- World compass -->
+  <section id="world" aria-labelledby="world-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">What ROOT5 is</div>
-        <h2 id="pillars-h">Three branches, one root</h2>
+        <div class="eyebrow">The world compass</div>
+        <h2 id="world-h">Four villages around the Well of Life</h2>
+        <p class="lede">Every player joins one of four guilds. Each guild village has a flag, a Training Arena, a Greenhouse, shops and a storehouse. Defend yours, raid the others.</p>
       </div>
-      <div class="pillars">
-        <div class="pillar">
-          <span class="num">The DAO</span>
-          <h3>Treasury you can watch</h3>
-          <p>The DAO's ROOT5 sits in a Squads multisig. Every move waits 30 days in public before it can happen, and holders vote on proposals in the app.</p>
-          <a href="#dao">How the treasury works →</a>
+      <div class="world" data-world>
+        <div class="compass" role="tablist" aria-label="Guild villages">
+          <svg viewBox="0 0 200 200" aria-hidden="true" class="compass-rings">
+            <circle cx="100" cy="100" r="96" /><circle cx="100" cy="100" r="74" /><circle cx="100" cy="100" r="40" />
+            <path d="M100 4v192M4 100h192" />
+            <g class="needle" data-needle><path class="tip" d="M100 28 L109 100 L91 100 Z" /><path class="tail" d="M91 100 L109 100 L100 160 Z" /></g>
+            <circle cx="100" cy="100" r="9" class="well" />
+          </svg>
+          <button role="tab" class="pt n" style="--c: var(--energy)" data-guild="energy" aria-selected="false">Energy<small>N</small></button>
+          <button role="tab" class="pt e" style="--c: var(--fire)" data-guild="fire" aria-selected="false">Fire<small>E</small></button>
+          <button role="tab" class="pt s" style="--c: var(--ground)" data-guild="ground" aria-selected="true">Ground<small>S</small></button>
+          <button role="tab" class="pt w" style="--c: var(--water)" data-guild="water" aria-selected="false">Water<small>W</small></button>
+          <span class="well-label">Well of Life</span>
         </div>
-        <div class="pillar">
-          <span class="num">The Game</span>
-          <h3>The Fifth Root</h3>
-          <p>Choose a guild, grow a Sprite, rise from Squire to Mage. Cards live on-chain and in print, and physical cards will carry chips that can't be copied.</p>
-          <a href="#game">Meet the guilds →</a>
-        </div>
-        <div class="pillar">
-          <span class="num">The Community</span>
-          <h3>Earn by taking part</h3>
-          <p>Create, share and build for ROOT5. Verified contributions earn XP, paid out in ROOT5 every week with a public payout list.</p>
-          <a href="#community">Ways to earn →</a>
-        </div>
+        <article class="village" role="tabpanel" aria-live="polite">
+          <img data-v="img" src="https://cdn.root5dao.com/sites/root5dao-com/art/village-ground.webp" alt="" loading="lazy">
+          <div class="village-copy">
+            <div class="eyebrow" data-v="where">South · Ground Guild</div>
+            <h3 data-v="name">The Verdant Halls</h3>
+            <p data-v="text">Living-wood halls grown from giant roots. Ground players are steady and hard to move: earth, stone, wood and growth.</p>
+            <div class="village-meta"><span data-v="sprite">Guild sprite: Seedagon</span><span data-v="beats">Strong against Energy</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="game" aria-labelledby="game-h">
+  <!-- Core loop -->
+  <section id="play" class="band" aria-labelledby="play-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">The Fifth Root · trading card RPG</div>
-        <h2 id="game-h">Four guilds. One Tree of Life.</h2>
-        <p class="lede">Every player is born into the ROOT Kingdom and joins one of four elemental guilds. Each guild is strong against one element and weak against another, so no guild rules the gates for long.</p>
+        <div class="eyebrow">How to play</div>
+        <h2 id="play-h">From seed to card to battle</h2>
+        <p class="lede">Every sprite starts as a seed. Paying buys time, never power: the strongest sprites come from care.</p>
       </div>
-      <div class="guilds">
-        <div class="guild" style="--c: var(--ground)"><h3>Ground</h3><p>Earth, stone, wood and growth. The Verdant Halls of the southern kingdom. Strong against Energy.</p></div>
-        <div class="guild" style="--c: var(--fire)"><h3>Fire</h3><p>Flame, heat, forge and will. The Kiln and the Ashen Quarter in the east. Strong against Ground.</p></div>
-        <div class="guild" style="--c: var(--water)"><h3>Water</h3><p>Tide, healing and flow. The Coral Libraries of the west. Strong against Fire.</p></div>
-        <div class="guild" style="--c: var(--energy)"><h3>Energy</h3><p>Lightning, storm and mind. The Circuit Bazaar of the north. Strong against Water.</p></div>
+      <ol class="loop">
+        <li><b>Train with Sap</b><span>Sap, the oldest sprite, runs every village's Training Arena. Finish first training and he hands you your first seed.</span></li>
+        <li><b>Plant it</b><span>Plant the seed in a Greenhouse plot. Grow it by watching an ad, slow and watered, fast for ROOT5, or hire Seedagon the caretaker.</span></li>
+        <li><b>Sprout</b><span>You get a notification when it's ready. A dice roll decides your sprite, tilted toward your seed's guild. The odds are published.</span></li>
+        <li><b>Capture the card</b><span>The sprite becomes a card in your deck: a Solana NFT you own, trade, or print with a secure NFC chip.</span></li>
+        <li><b>Call it out</b><span>Fight in training, quests and village raids. If your sprites are wounded, fight on yourself or run and drop some loot.</span></li>
+      </ol>
+      <div class="scenes">
+        <figure><img loading="lazy" src="https://cdn.root5dao.com/sites/root5dao-com/art/greenhouse-800.webp" srcset="https://cdn.root5dao.com/sites/root5dao-com/art/greenhouse-800.webp 800w, https://cdn.root5dao.com/sites/root5dao-com/art/greenhouse.webp 1280w" sizes="(max-width: 760px) 100vw, 50vw" alt="The Greenhouse: garden plots with glowing seeds in four elemental colours"><figcaption>The Greenhouse, where every sprite begins</figcaption></figure>
+        <figure><img loading="lazy" src="https://cdn.root5dao.com/sites/root5dao-com/art/arena-800.webp" srcset="https://cdn.root5dao.com/sites/root5dao-com/art/arena-800.webp 800w, https://cdn.root5dao.com/sites/root5dao-com/art/arena.webp 1280w" sizes="(max-width: 760px) 100vw, 50vw" alt="The Training Arena: a round stone ring beside a great glowing tree"><figcaption>The Training Arena, Sap's home in every village</figcaption></figure>
+      </div>
+      <div class="tiers">
+        <div><span class="num">Level 1</span><h3>Squire</h3><p>The guild villages and the lands around them. One sprite in battle, starter quests and dungeons, village defense.</p></div>
+        <div><span class="num">Level 2</span><h3>Warrior</h3><p>A second region beyond the villages, with harder dungeons and bosses. Two sprites in battle, and raids on other villages.</p></div>
+        <div><span class="num">Level 3</span><h3>Mage</h3><p>The Aether level, the realm of pure Aether around the Fifth Root. Three sprites in battle and the final quests.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Characters: interactive 3D models plus the 2D roster -->
+  <section id="characters" aria-labelledby="chars-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Characters &amp; sprites</div>
+        <h2 id="chars-h">Turn them in your hands</h2>
+        <p class="lede">These are the game's 3D models. Drag to spin, pinch or scroll to zoom.</p>
+      </div>
+      <div class="viewer" data-viewer>
+        <div class="viewer-stage" data-stage>
+          <img class="viewer-poster" src="https://cdn.root5dao.com/sites/root5dao-com/art/pt-seedagon.webp" alt="Seedagon, a leafy sprite in a golden robe">
+          <button class="btn btn-ghost viewer-load" data-load-3d>Load the 3D model</button>
+        </div>
+        <div class="viewer-pick" role="list" aria-label="Choose a model">
+          <button data-model="seedagon" data-name="Seedagon" data-role="Ground sprite · and the Greenhouse caretaker" aria-pressed="true">Seedagon</button>
+          <button data-model="fernguard" data-name="Fernguard" data-role="Water sprite · evolved Fernad" aria-pressed="false">Fernguard</button>
+          <button data-model="obsidia" data-name="Obsidia" data-role="Fire sprite · evolved Onyx" aria-pressed="false">Obsidia</button>
+          <button data-model="timberward" data-name="Timberward" data-role="Energy sprite · evolved Arbitos" aria-pressed="false">Timberward</button>
+          <button data-model="root-warrior" data-name="Root" data-role="Lord · Warrior" aria-pressed="false">Root · Warrior</button>
+          <button data-model="roothi-warrior" data-name="Rooth" data-role="Lady · Warrior" aria-pressed="false">Rooth · Warrior</button>
+          <button data-model="root-mage" data-name="Root" data-role="Lord · Mage" aria-pressed="false">Root · Mage</button>
+          <button data-model="roothi-mage" data-name="Rooth" data-role="Lady · Mage" aria-pressed="false">Rooth · Mage</button>
+          <p class="viewer-caption"><b data-vname>Seedagon</b><span data-vrole>Ground sprite · and the Greenhouse caretaker</span></p>
+        </div>
       </div>
 
-      <div class="roster" aria-label="Characters and Sprites">
+      <div class="roster" aria-label="Character art">
         <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/root/squire/root-squire.webp" alt="Root as a Squire"><figcaption><b>Root</b><span>Lord · Squire</span></figcaption></figure>
         <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/rooth/squire/rooth-squire.webp" alt="Rooth as a Squire"><figcaption><b>Rooth</b><span>Lady · Squire</span></figcaption></figure>
-        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/root/mage/root-mage.webp" alt="Root as a Mage"><figcaption><b>Root</b><span>Lord · Mage</span></figcaption></figure>
-        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/rooth/mage/rooth-mage.webp" alt="Rooth as a Mage"><figcaption><b>Rooth</b><span>Lady · Mage</span></figcaption></figure>
-        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/sprites/seedagon/seedagon.webp" alt="Seedagon, a small leafy Sprite holding a shovel"><figcaption><b>Seedagon</b><span>Sprite · tends the farm</span></figcaption></figure>
-        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/sprites/fernguard/fernguard.webp" alt="Fernguard, a fern-covered guardian with a glowing staff"><figcaption><b>Fernguard</b><span>Sprite · evolved Fernad</span></figcaption></figure>
-        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/sprites/obsidia/obsidia.webp" alt="Obsidia, a stone Sprite"><figcaption><b>Obsidia</b><span>Sprite · evolved Onyx</span></figcaption></figure>
-        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/sprites/timberward/timberward.webp" alt="Timberward, a tree-bark Sprite"><figcaption><b>Timberward</b><span>Sprite · evolved Arbitos</span></figcaption></figure>
-        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/sprites/sap/sap.webp" alt="Sap, the legendary Sprite"><figcaption><b>Sap</b><span>Legendary Sprite</span></figcaption></figure>
+        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/sprites/sap/sap.webp" alt="Sap, the oldest sprite, a walking tree trunk"><figcaption><b>Sap</b><span>Arena master · trains every player</span></figcaption></figure>
+        <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/sprites/seedagon/seedagon.webp" alt="Seedagon, a small leafy sprite holding a shovel"><figcaption><b>Seedagon</b><span>Greenhouse caretaker</span></figcaption></figure>
         <figure class="card" style="margin:0"><img loading="lazy" src="https://cdn.root5dao.com/sites/fifth-root-tcg/assets/chad/chad.webp" alt="Chad, the living root at the heart of each guild village"><figcaption><b>Chad</b><span>Voice of the Tree</span></figcaption></figure>
       </div>
       <div class="cta-row" style="justify-content:flex-start;margin-top:32px">
         <a class="btn btn-primary" href="https://docs.root5dao.com/">Read the game docs</a>
         <a class="btn btn-ghost" href="/pfp.html">Make a ROOT5 PFP</a>
       </div>
+    </div>
+  </section>
+
+  <!-- Buy -->
+  <section id="buy" class="band" aria-labelledby="buy-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Get ROOT5</div>
+        <h2 id="buy-h">Buy ROOT5 right here</h2>
+        <p class="lede">Swap SOL for ROOT5 from your own wallet. The swap runs through Jupiter, which finds the best route across pump.fun and Meteora. ROOT5 DAO never holds your funds.</p>
+      </div>
+      <div class="buy-grid">
+        <div class="swap-col">
+          <div id="jupiter-plugin" class="swap-box"><p class="muted swap-fallback">Loading the swap… If it doesn't appear, use <a href="https://jup.ag/swap/SOL-AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Jupiter</a> or <a href="https://pump.fun/coin/AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">pump.fun</a>.</p></div>
+          <div class="curve" data-curve>
+            <div class="curve-head"><span>pump.fun bonding curve</span><b data-t="curve2">—</b></div>
+            <div class="curve-bar"><i data-curve-bar style="width:0%"></i></div>
+            <p class="muted" data-curve-note>Read live from the Solana chain. When the curve fills, the token graduates to a full liquidity pool.</p>
+          </div>
+          <ol class="howto">
+            <li>Install a Solana wallet such as <a href="https://phantom.com">Phantom</a> or <a href="https://solflare.com">Solflare</a>.</li>
+            <li>Add SOL to it, from an exchange or the wallet's own buy button.</li>
+            <li>Connect above and swap SOL for ROOT5. Always check the token address: <span class="mono">AZEq…pump</span>.</li>
+          </ol>
+        </div>
+        <div class="chart-col">
+          <div class="chart-box">
+            <iframe title="ROOT5 price chart on DexScreener" loading="lazy" src="https://dexscreener.com/solana/BAsuCpi8M39Rs5cHbuoSTa78bPtcrJZy2ad6NJ2VWW6z?embed=1&amp;loadChartSettings=0&amp;trades=0&amp;tabs=0&amp;info=0&amp;chartLeftToolbar=0&amp;chartTheme=dark&amp;theme=dark&amp;chartStyle=1&amp;chartType=usd&amp;interval=15"></iframe>
+          </div>
+          <div class="cta-row" style="justify-content:flex-start;margin-top:16px">
+            <a class="btn btn-ghost btn-sm" href="https://pump.fun/coin/AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">pump.fun</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.meteora.ag/pools/CZr6UVK4trfSeu3aKHbWkz8a9bgqxJbtFjfszVAbejPb">Meteora pool</a>
+            <a class="btn btn-ghost btn-sm" href="https://dexscreener.com/solana/basucpi8m39rs5chbuosta78bptcrjzy2ad6nj2vww6z">DexScreener</a>
+            <a class="btn btn-ghost btn-sm" href="https://jup.ag/swap/SOL-AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Jupiter</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="addresses" style="margin-top:40px">
+        <div class="addr"><span class="chain">Solana<small>main · SPL</small></span><span class="mono">AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump</span><button class="copy" data-copy="AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Copy</button></div>
+        <div class="addr"><span class="chain">Ethereum<small>LayerZero OFT</small></span><span class="mono">0xC1b958dDf560AB592831b65dFC6a7f63b2EFe07E</span><button class="copy" data-copy="0xC1b958dDf560AB592831b65dFC6a7f63b2EFe07E">Copy</button></div>
+        <div class="addr"><span class="chain">Base · Arb · BSC<small>LayerZero OFT</small></span><span class="mono">0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e</span><button class="copy" data-copy="0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e">Copy</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fair launch -->
+  <section id="fair" aria-labelledby="fair-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Fair launch</div>
+        <h2 id="fair-h">No ICO. No presale. Freely tradeable.</h2>
+        <p class="lede">ROOT5 was never sold to investors. It launched in public on pump.fun, where anyone could buy at the same price as everyone else, and it has traded freely ever since.</p>
+      </div>
+      <div class="facts">
+        <div><h3>No ICO or token sale</h3><p>No ICO, no presale, no private or seed round, no whitelist. The DAO has never sold tokens to fund itself.</p></div>
+        <div><h3>Freely tradeable</h3><p>No lockups and no vesting cliffs waiting to unlock on buyers. Anyone can buy or sell at any time.</p></div>
+        <div><h3>Fixed supply</h3><p>Mint authority and freeze authority are both disabled on-chain. Nobody can create more ROOT5 or freeze your tokens. <a href="https://solscan.io/token/AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Check on Solscan</a>.</p></div>
+        <div><h3>Treasury in the open</h3><p>The DAO's ROOT5 sits in a public multisig. Every move needs two signers and waits 30 days in public first. <a href="#dao">How it works</a>.</p></div>
+      </div>
+      <p class="muted" style="margin-top:28px;font-size:0.9rem;max-width:70ch">ROOT5 is a community token with no promise of value or returns. Crypto tokens are risky and can lose all their value. Nothing on this site is financial advice.</p>
     </div>
   </section>
 
@@ -163,43 +284,7 @@
     </div>
   </section>
 
-  <section id="token" class="band" aria-labelledby="token-h">
-    <div class="wrap token-grid">
-      <div>
-        <div class="section-head" style="margin-bottom:24px">
-          <div class="eyebrow">The token</div>
-          <h2 id="token-h">ROOT5</h2>
-          <p class="muted">The main token is the Solana SPL token. Nobody can mint more or freeze it. EVM versions run over LayerZero.</p>
-        </div>
-        <div class="addresses">
-          <div class="addr"><span class="chain">Solana<small>main · SPL</small></span><span class="mono">AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump</span><button class="copy" data-copy="AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Copy</button></div>
-          <div class="addr"><span class="chain">Ethereum<small>LayerZero OFT</small></span><span class="mono">0xC1b958dDf560AB592831b65dFC6a7f63b2EFe07E</span><button class="copy" data-copy="0xC1b958dDf560AB592831b65dFC6a7f63b2EFe07E">Copy</button></div>
-          <div class="addr"><span class="chain">Base · Arb · BSC<small>LayerZero OFT</small></span><span class="mono">0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e</span><button class="copy" data-copy="0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e">Copy</button></div>
-        </div>
-      </div>
-      <div>
-        <h3>Where to get it</h3>
-        <div class="cta-row" style="justify-content:flex-start;margin-top:14px">
-          <a class="btn btn-primary" href="https://pump.fun/coin/AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Pump.fun</a>
-          <a class="btn btn-ghost" href="https://jup.ag/swap/SOL-AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Jupiter</a>
-          <a class="btn btn-ghost" href="https://dexscreener.com/solana/basucpi8m39rs5chbuosta78bptcrjzy2ad6nj2vww6z">DexScreener</a>
-        </div>
-        <h3 style="margin-top:32px">Listed on</h3>
-        <div class="listings">
-          <a href="https://www.coinscope.co/coin/root5">Coinscope</a>
-          <a href="https://coincatapult.com/coin/root5-dao-root5">CoinCatapult</a>
-          <a href="https://cointoplist.net/coin/Root5-DAO">CoinTopList</a>
-          <a href="https://www.freshcoins.io/coins/root5-dao">FreshCoins</a>
-          <a href="https://www.rugfreecoins.com/coin-details/32452">RugFreeCoins</a>
-          <a href="https://airdrops.io/root5-dao/">Airdrops.io</a>
-          <a href="https://bitcointalk.org/index.php?topic=5565567.msg66053550#msg66053550">Bitcointalk</a>
-        </div>
-        <p class="muted" style="margin-top:24px;font-size:0.9rem">Crypto tokens are risky and can lose all their value. Nothing here is financial advice.</p>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="road-h">
+  <section class="band" aria-labelledby="road-h">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Roadmap</div>
@@ -213,7 +298,7 @@
             <li><b>Treasury upgrade:</b> EVM contracts move to a multisig; a weekly payout limit is set for community rewards</li>
             <li><b>Game docs</b> published, plus whitepaper v2</li>
             <li><b>Guild teams</b> and a bounty board in the Telegram</li>
-            <li><b>New website</b> and a web version of the app with wallet sign-in</li>
+            <li><b>New website</b> and a web version of the app with sign-in by wallet, Telegram, Discord or email</li>
           </ul>
         </div>
         <div class="phase">
@@ -230,16 +315,16 @@
           <h3>Later <small>2027</small></h3>
           <ul>
             <li><b>On-chain governance program</b> enforcing the proposer veto</li>
-            <li><b>Sprite NFTs</b> minted with ROOT5 on Solana</li>
-            <li><b>Marketplace</b> and physical card printing</li>
-            <li><b>Liquidity rewards</b> once the market can support them</li>
+            <li><b>Sprite cards</b> minted on Solana</li>
+            <li><b>Player shops, marketplace</b> and physical card printing</li>
+            <li><b>Village raids</b> and the Aether level</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="merch-h">
+  <section aria-labelledby="merch-h">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Merch</div>
@@ -283,14 +368,16 @@
         <li><a href="https://www.tiktok.com/@root5daocom">TikTok</a></li>
         <li><a href="https://instagram.com/root5daocom">Instagram</a></li>
       </ul></div>
-      <div><h4>More</h4><ul>
+      <div><h4>Token</h4><ul>
+        <li><a href="#buy">Buy ROOT5</a></li>
+        <li><a href="https://dexscreener.com/solana/basucpi8m39rs5chbuosta78bptcrjzy2ad6nj2vww6z">Chart</a></li>
+        <li><a href="https://solscan.io/account/7qcxTk4kGdiGUxD7T59tQygJToe4rC4F7GyTTyYYyPMK">Treasury vault</a></li>
         <li><a href="/pfp.html">PFP generator</a></li>
         <li><a href="https://www.root5merch.com">Merch</a></li>
-        <li><a href="https://solscan.io/account/7qcxTk4kGdiGUxD7T59tQygJToe4rC4F7GyTTyYYyPMK">Treasury vault</a></li>
       </ul></div>
     </div>
     <div class="legal">
-      <span>© 2026 ROOT5 DAO · Built on Solana · Community run</span>
+      <span>© 2026 ROOT5 DAO · Built on Solana · Community run · No ICO, fair launch</span>
       <span>ROOT5 is a community token with no promise of value or returns. Nothing on this site is financial advice.</span>
     </div>
   </div>
