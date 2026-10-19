@@ -181,7 +181,7 @@ footer { border-top: 1px solid var(--line); padding-block: 56px 40px; background
 /* Hero over the generated world art */
 /* The hero always uses the night palette, whatever the reader's theme, because it sits on dark art. */
 .hero-world { color: var(--fg); background: var(--bg); }
-.hero-world .hero-grid { grid-template-columns: 1.15fr 1.7fr 1.15fr; }
+.hero-world .hero-grid { grid-template-columns: 1fr 2.2fr 1fr; }
 @media (max-width: 760px) { .hero-world { min-height: 0; padding-block: 48px 32px; } .hero-world .hero-grid { grid-template-columns: 1fr 1fr; } .hero-world .hero-figure img { max-height: 340px; } }
 .hero-world { min-height: min(92vh, 860px); display: flex; align-items: flex-end; padding-block: 72px 56px; isolation: isolate; }
 .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; }
@@ -194,9 +194,11 @@ footer { border-top: 1px solid var(--line); padding-block: 56px 40px; background
 .hero-world .lede { color: var(--fg); opacity: .88; text-shadow: 0 1px 12px rgba(0,0,0,.7); }
 .hero-world .hero-figure img { max-height: 640px; width: auto; margin-inline: auto; filter: drop-shadow(0 10px 30px rgba(0,0,0,.7)) drop-shadow(0 0 26px rgba(34, 197, 94, 0.22)); }
 .hero-title { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.hero-title .hero-brand { font-size: clamp(1.25rem, 2.6vw, 1.9rem); letter-spacing: 0.06em; }
-.hero-title .hero-brand span { white-space: nowrap; }
-.hero-title .hero-big { display: block; }
+.hero-title .hero-brand { font-size: clamp(0.85rem, 3.6vw, 1.6rem); letter-spacing: 0.06em; white-space: nowrap; }
+.hero-world h1.hero-title { font-size: clamp(1.6rem, 7vw, 3.2rem); }
+@media (min-width: 761px) { .hero-world h1.hero-title { font-size: clamp(1.9rem, 3.4vw, 3.2rem); } }
+.hero-title .hero-big { display: block; white-space: nowrap; }
+@media (max-width: 380px) { .hero-title .hero-brand { white-space: normal; } }
 .ticker { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
 .ticker div { display: flex; flex-direction: column; align-items: center; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius); background: color-mix(in srgb, var(--bg-sunk) 78%, transparent); backdrop-filter: blur(6px); min-width: 120px; }
 .ticker span { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -224,6 +226,7 @@ footer { border-top: 1px solid var(--line); padding-block: 56px 40px; background
 .pt small { font: 500 .68rem var(--mono); color: var(--muted); }
 .pt:hover, .pt[aria-selected="true"] { border-color: var(--c); color: var(--c); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 40%, transparent); }
 .pt.n { left: 50%; top: 4%; } .pt.s { left: 50%; top: 96%; } .pt.e { left: 94%; top: 50%; } .pt.w { left: 6%; top: 50%; }
+@media (max-width: 420px) { .pt { min-width: 72px; padding: 6px 8px; } .pt.e { left: auto; right: 0; transform: translate(0, -50%); } .pt.w { left: 0; transform: translate(0, -50%); } }
 .well-label { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
 .village { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg-raised); min-width: 0; }
 .village img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: opacity .25s ease; }
