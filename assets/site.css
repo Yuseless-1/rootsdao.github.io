@@ -342,7 +342,10 @@ footer { border-top: 1px solid var(--line); padding-block: 56px 40px; background
 .ai-box > summary::before { content: "✦ "; }
 .ai-box[open] > summary { margin-bottom: 10px; }
 .ai-box .tabs { margin: 10px 0; }
-.ai-check { min-height: 65px; margin-bottom: 10px; }
+.ai-wallet { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ai-wallet p { margin: 0; }
+.wallet-row { justify-content: flex-start; gap: 8px; }
+[data-ai-go]:disabled { opacity: .55; cursor: not-allowed; }
 .ai-box [data-ai-msg] { margin-top: 10px; font-size: .9rem; }
 .ai-result { margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .ai-result img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
