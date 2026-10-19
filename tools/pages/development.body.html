@@ -1,0 +1,120 @@
+  <section class="doc-hero">
+    <div class="wrap">
+      <div class="eyebrow">Development</div>
+      <h1>How ROOT5 is built</h1>
+      <p class="lede">The contracts behind ROOT5: the Solana token, the LayerZero contracts on four EVM chains, the treasury multisig, and what is live today versus planned. Everything here can be checked on-chain.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-value">Solana</div><div class="stat-label">Main token (SPL)</div></div>
+        <div class="stat"><div class="stat-value">4</div><div class="stat-label">EVM chains live (LayerZero OFT)</div></div>
+        <div class="stat"><div class="stat-value">Not live</div><div class="stat-label">Solana ↔ EVM bridge</div></div>
+        <div class="stat"><div class="stat-value">30.4 days</div><div class="stat-label">Treasury time lock</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>The main token: Solana SPL</h2>
+      <p>The Solana token is <strong>the canonical ROOT5</strong>. The treasury, governance thresholds and the game all use it.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Mint address</th><td><span class="contract-value">AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump</span></td></tr>
+        <tr><th>Program</th><td>Classic SPL Token program</td></tr>
+        <tr><th>Decimals</th><td>6</td></tr>
+        <tr><th>Supply</th><td>993,094,830.6 ROOT5 (launched with 1,000,000,000 on pump.fun; some has been burned)</td></tr>
+        <tr><th>Mint authority</th><td>Revoked. Nobody can create more ROOT5.</td></tr>
+        <tr><th>Freeze authority</th><td>Revoked. Nobody can freeze a holder's ROOT5.</td></tr>
+        <tr><th>Markets</th><td>pump.fun bonding curve (not yet graduated) and a small Meteora ROOT5/SOL pool</td></tr>
+      </table></div>
+      <p><a href="https://solscan.io/token/AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump">Check it on Solscan</a></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2>EVM contracts: LayerZero OFT</h2>
+      <p>ROOT5 also exists as a LayerZero V2 Omnichain Fungible Token (OFT) contract, <code>MyOFT</code>, with 9 decimals, on four EVM chains. A separate <strong>500,000,000 ROOT5 EVM supply</strong> was minted for the DAO. It did not come from the Solana supply.</p>
+      <div class="chain-grid">
+        <div class="chain-card live"><div class="chain-header"><span class="chain-name">Ethereum</span><span class="status-badge status-live">Live</span></div><div class="chain-detail">LayerZero endpoint ID 30101</div><div class="contract-box"><div class="contract-label">Contract</div><div class="contract-value">0xC1b958dDf560AB592831b65dFC6a7f63b2EFe07E</div></div><a href="https://etherscan.io/address/0xC1b958dDf560AB592831b65dFC6a7f63b2EFe07E">Etherscan →</a></div>
+        <div class="chain-card live"><div class="chain-header"><span class="chain-name">BSC</span><span class="status-badge status-live">Live</span></div><div class="chain-detail">LayerZero endpoint ID 30102</div><div class="contract-box"><div class="contract-label">Contract</div><div class="contract-value">0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e</div></div><a href="https://bscscan.com/address/0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e">BscScan →</a></div>
+        <div class="chain-card live"><div class="chain-header"><span class="chain-name">Arbitrum</span><span class="status-badge status-live">Live</span></div><div class="chain-detail">LayerZero endpoint ID 30110</div><div class="contract-box"><div class="contract-label">Contract</div><div class="contract-value">0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e</div></div><a href="https://arbiscan.io/address/0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e">Arbiscan →</a></div>
+        <div class="chain-card live"><div class="chain-header"><span class="chain-name">Base</span><span class="status-badge status-live">Live</span></div><div class="chain-detail">LayerZero endpoint ID 30184</div><div class="contract-box"><div class="contract-label">Contract</div><div class="contract-value">0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e</div></div><a href="https://basescan.org/address/0xb062C2505b5a9d80B5718845BdA75fa3c267ce0e">BaseScan →</a></div>
+        <div class="chain-card pending"><div class="chain-header"><span class="chain-name">TON</span><span class="status-badge status-pending">Not deployed</span></div><div class="chain-detail">Under consideration only. No TON bridge or deployment is live, and none is promised.</div></div>
+      </div>
+
+      <h3>How tokens move between the EVM chains</h3>
+      <ol>
+        <li><strong>Send:</strong> you send ROOT5 from one EVM chain.</li>
+        <li><strong>Burn:</strong> the contract burns it on the source chain.</li>
+        <li><strong>Verify:</strong> LayerZero verifiers (DVNs) confirm the message.</li>
+        <li><strong>Mint:</strong> the contract mints the same amount on the destination chain.</li>
+      </ol>
+      <p>Because every mint matches a burn, the combined EVM supply stays at 500M. Fees are the gas on both chains plus LayerZero's messaging fee.</p>
+
+      <div class="alert"><strong>What holders should know:</strong>
+        <ul>
+          <li><strong>The EVM contracts are not renounced.</strong> Their owner and LayerZero delegate is still a single deployer wallet, <span class="contract-value">0x4b5de5b202123CE3510EFc51D43ffB5b9D4e67A3</span>, which can change cross-chain settings such as peers and verifiers. Ownership is moving to a 2-of-4 Safe multisig on each chain, held by the same people as the Solana treasury. After that the deployer key is retired.</li>
+          <li><strong>There is no live bridge between Solana ROOT5 and EVM ROOT5</strong>, and EVM ROOT5 has no meaningful market yet.</li>
+          <li><strong>Explorers show a misleading supply.</strong> The contract's <code>totalSupply()</code> always returns 500M on every chain, whatever is actually there. Add up the mint and burn events to see the real amount on each chain.</li>
+          <li>How the 500M EVM supply relates to the Solana supply is a founder decision that will be published. Until then, the Solana supply is the one to rely on.</li>
+        </ul>
+      </div>
+      <p class="muted">Verifiers named in the original deployment notes: LayerZero Labs DVN (<span class="contract-value">0xD56e4eAb23cb81f43168F9F45211Eb027b9aC7cc</span>) and Google Cloud DVN (<span class="contract-value">0xfD6865c841c2d64565562fCc7e05e619A30615f0</span>). Every new pathway will use at least two independent verifiers.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Treasury and governance contracts</h2>
+      <div class="grid-2">
+        <div class="contract-box"><div class="contract-label">Squads v4 multisig</div><div class="contract-value">B15BVe8ouHsRQoY3eGUvsriPYW3qpfJKA9DbmZJCnNhi</div></div>
+        <div class="contract-box"><div class="contract-label">Treasury vault (100M ROOT5)</div><div class="contract-value">7qcxTk4kGdiGUxD7T59tQygJToe4rC4F7GyTTyYYyPMK</div></div>
+      </div>
+      <ul>
+        <li><strong>2 of 4</strong> signers must approve any treasury transfer or settings change.</li>
+        <li>Every approved move waits a <strong>30.4-day public time lock</strong> before it can run.</li>
+        <li>Holder votes are signed messages in the <a href="https://app.root5dao.org">app</a> (no gas). Voting needs 5M ROOT5 and proposing needs 10M, checked live at each action.</li>
+        <li>Planned: a weekly spending limit for community payouts, and an open-source on-chain governance program on Solana that enforces the proposer veto. It will be audited once the treasury's value justifies the cost. See the <a href="/whitepaper">whitepaper</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2>The game's tech</h2>
+      <ul>
+        <li>Sprite cards are minted on Solana as <strong>compressed NFTs (Metaplex Bubblegum) in a Metaplex Core collection</strong>, so a mint costs a tiny fraction of a cent.</li>
+        <li>Players without a wallet sign in with Telegram, Discord or email. Their cards and balance live in the game's records until they link a wallet.</li>
+        <li>Physical cards carry secure NFC chips that sign a fresh challenge on every tap, so they can't be cloned.</li>
+      </ul>
+      <p>Full design: <a href="https://docs.root5dao.com/">docs.root5dao.com</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Roadmap</h2>
+      <div class="roadmap">
+        <div class="roadmap-item completed"><div class="roadmap-phase">Done</div><div class="roadmap-title">Solana token live</div><div class="roadmap-desc">Launched on pump.fun; mint and freeze authority revoked.</div></div>
+        <div class="roadmap-item completed"><div class="roadmap-phase">Done</div><div class="roadmap-title">EVM OFT on four chains</div><div class="roadmap-desc">Ethereum, BSC, Arbitrum and Base, with LayerZero V2 pathways between them.</div></div>
+        <div class="roadmap-item completed"><div class="roadmap-phase">Done</div><div class="roadmap-title">Time-locked treasury</div><div class="roadmap-desc">100M ROOT5 in a 2-of-4 Squads multisig with a 30.4-day time lock.</div></div>
+        <div class="roadmap-item current"><div class="roadmap-phase">Now</div><div class="roadmap-title">EVM contracts to a multisig</div><div class="roadmap-desc">Move EVM ownership and the LayerZero delegate from the deployer wallet to a 2-of-4 Safe on each chain, then publish it.</div></div>
+        <div class="roadmap-item"><div class="roadmap-phase">Next</div><div class="roadmap-title">Weekly payouts and governance app upgrades</div><div class="roadmap-desc">The spending limit for community rewards; vote snapshots, wallet linking and the proposer veto in the app.</div></div>
+        <div class="roadmap-item"><div class="roadmap-phase">Later</div><div class="roadmap-title">On-chain governance program, game launch</div><div class="roadmap-desc">The Solana governance program; sprite cards, NFC cards and the in-game marketplace.</div></div>
+        <div class="roadmap-item"><div class="roadmap-phase">Under consideration</div><div class="roadmap-title">Solana ↔ EVM connection, more chains</div><div class="roadmap-desc">Only after the EVM supply question is settled and published. Nothing is committed.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2>Earlier plans that are not active</h2>
+      <p>An earlier version of this page described plans that were never built or have changed. They are listed here so nothing disappears quietly:</p>
+      <ul>
+        <li><strong>A burn plan targeting an 800M total supply</strong> (Solana 1B → 600M, EVM 500M → 200M). Not active.</li>
+        <li><strong>A centralized Solana → EVM swap that would burn 50%</strong> of each deposit. Never built.</li>
+        <li><strong>A TON deployment and a TON bridge planned for Q1 2025.</strong> Not live. TON is only under consideration.</li>
+        <li><strong>"No centralized control" over the EVM contracts.</strong> Not accurate yet: a single deployer wallet still owns them, until the move to the Safe (see above).</li>
+        <li><strong>A combined "1.5B" supply.</strong> The Solana supply is 993.1M, and the 500M EVM supply's relationship to it is still to be decided.</li>
+      </ul>
+    </div>
+  </section>

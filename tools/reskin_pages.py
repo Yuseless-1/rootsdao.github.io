@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Re-skin the older content pages (whitepaper, development) into the new site design.
+"""Re-skin the v1 whitepaper into the new site design (kept for reference at /whitepaper-v1).
+(The development page is now hand-written: tools/pages/development.body.html via tools/build_pages.py.)
 
 Keeps each page's text word for word. Drops the old header, footer, inline styles, background orbs,
 charts and scripts, and wraps the content in the header and footer taken from index-new.html.
@@ -12,8 +13,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
     "whitepaper.html": dict(eyebrow="Whitepaper v1.0", desc="The ROOT5 DAO whitepaper: the token, governance, tokenomics, treasury and roadmap."),
-    "development.html": dict(eyebrow="Development", desc="ROOT5's multichain token: the Solana SPL token, the LayerZero OFT contracts on EVM chains, and the build roadmap."),
 }
+
+
+# The v1 whitepaper is kept for reference; whitepaper.html is now built from the v2 markdown (tools/build_whitepaper.py).
+OUTPUT = {"whitepaper.html": "whitepaper-v1.html"}
 
 
 def legacy(name):
@@ -108,8 +112,9 @@ def build(name, meta, header, footer):
 def main():
     header, footer = shell()
     for name, meta in PAGES.items():
-        (ROOT / name).write_text(build(name, meta, header, footer))
-        print("wrote", name)
+        out = OUTPUT.get(name, name)
+        (ROOT / out).write_text(build(name, meta, header, footer))
+        print("wrote", out)
 
 
 if __name__ == "__main__":
