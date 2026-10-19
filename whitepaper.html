@@ -61,7 +61,7 @@
 <p>Version 1 of this whitepaper described a design that was never built in that form (lock-to-access, burn-to-vote, vote decay, a fee-revenue launchpad). Version 2 replaces it with what exists today and what is planned next:</p>
 <ul>
 <li><strong>The token.</strong> ROOT5 is a Solana SPL token. Its mint authority and freeze authority are both revoked, so nobody can create more or freeze anyone's tokens.</li>
-<li><strong>The treasury.</strong> 100,000,000 ROOT5 sits in a Squads v4 multisig. Moving it takes 2 of 4 signers and a 30.4-day public time lock.</li>
+<li><strong>The treasury.</strong> 100,000,000 ROOT5 sits in a Squads v4 multisig. Moving it takes 2 of 4 signers and a 24-hour public time lock.</li>
 <li><strong>Governance.</strong> Trustees decide. Proposers who hold 10M ROOT5 can block a trustee decision. Holders with 5M ROOT5 vote by signing a message, with no gas.</li>
 <li><strong>Community.</strong> A Telegram bot with token-gated levels, X raids, Reddit smashes and an XP ledger paid in ROOT5, plus raffles and airdrops.</li>
 <li><strong>The launch.</strong> No ICO, no presale, no private round. ROOT5 launched on the public pump.fun bonding curve and has traded freely since.</li>
@@ -210,19 +210,19 @@
 </tr>
 <tr>
 <td>Time lock</td>
-<td><strong>30.4 days</strong> on every treasury transfer and every settings change</td>
+<td><strong>24 hours</strong> on every treasury transfer and every settings change (the target the founders set; the lock on-chain is still 30.4 days until the change below executes)</td>
 </tr>
 </tbody>
 </table></div>
-<p><mark class="confirm"><b>Founders to confirm:</b> which 3 of the 4 Squads members are the permanent founder seats, what role the 4th member has, and the outcome of the pending add-member and time-lock proposals (#9, #10), which would change the member list and the time lock if executed.</mark></p>
-<h3 id="3-2-what-the-30-day-time-lock-means">3.2 What the 30-day time lock means</h3>
-<p>Any treasury movement or settings change, once approved, waits about 30 days before anyone can execute it. During that wait it is public in the Squads app and on-chain. Nobody can move treasury funds without the community seeing it a month in advance, founders included. We think this is the most important trust feature the DAO has, so we intend to keep it and to say so publicly.</p>
+<p><mark class="confirm"><b>Founders to confirm:</b> which 3 of the 4 Squads members are the permanent founder seats, what role the 4th member has, and the outcome of the pending add-member proposal (#10). Pending proposal #9 would raise the time lock to 53.6 days, which conflicts with the 24-hour target, so it should be rejected and replaced with a proposal that sets 24 hours. That change is itself a settings change, so it waits the current 30.4-day lock before it can execute.</mark></p>
+<h3 id="3-2-what-the-24-hour-time-lock-means">3.2 What the 24-hour time lock means</h3>
+<p>Any treasury movement or settings change, once approved, waits 24 hours before anyone can execute it. During that wait it is public in the Squads app and on-chain, and the bot announces it. Nobody can move treasury funds without the community seeing it a day in advance, founders included. Together with the 24-hour proposer veto window (Section 4.3), this is the DAO's main trust feature.</p>
 <h3 id="3-3-day-to-day-payouts-a-weekly-spending-limit-planned">3.3 Day-to-day payouts: a weekly spending limit (planned)</h3>
-<p>A 30-day wait is too slow for weekly community rewards. Squads supports a <strong>spending limit</strong>, a fixed allowance that a named member can spend without a full multisig vote. The plan:</p>
+<p>Even a 24-hour wait means a full multisig vote for every weekly payout. Squads supports a <strong>spending limit</strong>, a fixed allowance that a named member can spend without a full multisig vote. The plan:</p>
 <ul>
 <li>A dedicated <strong>ops wallet</strong>, which is nobody's personal wallet and is used only by payout scripts and the bot.</li>
 <li>A <strong>spending limit of about 1,000,000 ROOT5 per week</strong> from the vault to the ops wallet's payouts.</li>
-<li>Creating the spending limit is itself a settings change. It goes through the 2-of-4 approval and the 30.4-day time lock, so it can only start working about a month after approval.</li>
+<li>Creating the spending limit is itself a settings change. It goes through the 2-of-4 approval and the time lock. If it is approved before the 24-hour lock is in place, it waits the current 30.4 days.</li>
 <li>If the ops key is ever compromised, the most that can be lost is one week's allowance.</li>
 </ul>
 <p>Anything larger than the weekly allowance, such as liquidity or game reserves, still goes through a full multisig transaction with the time lock.</p>
@@ -278,8 +278,8 @@
 <li><strong>Propose.</strong> A proposer (or the trustee council) publishes a proposal.</li>
 <li><strong>Holders vote.</strong> Holders with 5M+ sign their vote in the governance app. No gas is needed, and wallets on Solana, Ethereum, Arbitrum, Base and BSC can connect.</li>
 <li><strong>Trustees decide.</strong> Trustees approve or reject. The holder result is shown next to the trustee decision, so any decision against the holder majority is visible to everyone.</li>
-<li><strong>Public veto window.</strong> After approval, a window opens. If <strong>60% of active proposers</strong> veto within it, the decision is blocked. <mark class="confirm"><b>Founders to confirm:</b> length of the veto window (72 hours suggested) and of the holder voting period (5 days suggested).</mark></li>
-<li><strong>Execute.</strong> Treasury actions then go through Squads, including the 30.4-day time lock.</li>
+<li><strong>Public veto window.</strong> After approval, a window opens. The window lasts <strong>24 hours</strong>. If <strong>60% of active proposers</strong> veto within it, the decision is blocked. <mark class="confirm"><b>Founders to confirm:</b> length of the holder voting period (5 days suggested).</mark></li>
+<li><strong>Execute.</strong> Treasury actions then go through Squads, including the 24-hour time lock.</li>
 </ol>
 <h3 id="4-4-what-runs-today-vs-what-is-planned">4.4 What runs today vs. what is planned</h3>
 <p><strong>Today:</strong>
@@ -445,7 +445,7 @@
 </tbody>
 </table></div>
 <p><strong>Sybil controls</strong> apply to every reward: one Telegram account per wallet set, minimum X/Reddit account age, per-person caps, and payouts only for verified actions.</p>
-<p><strong>Timing.</strong> Treasury-funded payouts can only start once the weekly spending limit is active, about 30 days after it is approved (Section 3.3). Until then XP keeps accruing in the ledger.</p>
+<p><strong>Timing.</strong> Treasury-funded payouts can only start once the weekly spending limit is active (Section 3.3). Until then XP keeps accruing in the ledger.</p>
 <hr />
 <h2 id="7-the-fifth-root">7. The Fifth Root</h2>
 <p><em>The Fifth Root</em> is a role-playing trading card game set in the ROOT Kingdom, grown from the Tree of Life. In one line: <strong>Yu-Gi-Oh meets Zelda meets capture the flag.</strong> It is in design and development; nothing here is a launch date. The full design is published at <strong>docs.root5dao.com</strong>. <mark class="confirm"><b>Founders to confirm:</b> game development status and any public target timeline.</mark></p>
@@ -503,7 +503,7 @@
 <h2 id="9-roadmap">9. Roadmap</h2>
 <p>No dates are promised. Order reflects priority.</p>
 <p><strong>Now</strong>
-- Keep the 2-of-4 Squads treasury and its 30.4-day time lock, and publish both.
+- Keep the 2-of-4 Squads treasury, move its time lock to 24 hours, and publish both.
 - Approve the ops wallet and weekly spending limit.
 - Create the 2-of-4 Gnosis Safe on all four EVM chains and transfer EVM contract ownership and delegate to it.
 - Publish the EVM supply explanation and the full distribution breakdown.
@@ -587,6 +587,7 @@
 <li>Rewrote <strong>Section 7</strong> to match the game's Design Direction v1.1: three levels, villages and capture the flag, the seed-to-card loop, Sap, compressed NFTs, ROOT5 spent and earned from a capped pool, walletless sign-in, ads and NFC cards.</li>
 <li>Section 10 lists the website, docs.root5dao.com and app.root5dao.org.</li>
 <li>Roadmap "Now" adds the published game docs and the new website.</li>
+<li>Treasury time lock target changed from 30.4 days to <strong>24 hours</strong>, and the proposer veto window set at <strong>24 hours</strong> (Sections 3.1–3.3, 4.3). The on-chain lock changes only when a Squads settings proposal executes.</li>
 </ul>
 <h2 id="changes-from-v1">Changes from v1</h2>
 <p>For founder review. "v1" means the live <code>whitepaper.html</code>; "TSX draft" means <code>Please review and edit whitepaper 2/root5dao-whitepaper.tsx</code>. Related stale claims found on other pages are listed at the end; those pages were <strong>not</strong> edited.</p>
@@ -627,7 +628,7 @@
 <ul>
 <li>Verified mint facts: classic SPL program, 6 decimals, mint and freeze authority revoked.</li>
 <li>EVM OFT addresses, 9 decimals, the separate 500M EVM supply, deployer-wallet ownership (<strong>not renounced</strong>), the planned 2-of-4 Safe, and the <code>totalSupply()</code> explorer caveat.</li>
-<li>Squads v4 treasury: multisig and vault addresses, 100M ROOT5, 2-of-4, 30.4-day time lock, planned ~1M/week spending limit and ops wallet.</li>
+<li>Squads v4 treasury: multisig and vault addresses, 100M ROOT5, 2-of-4, 24-hour time lock (30.4 days on-chain until changed), planned ~1M/week spending limit and ops wallet.</li>
 <li>Trustee / proposer / voter governance model with 10M hold-to-propose, trustee approval, the 60% proposer veto, 5M signed off-chain voting across chains, and the planned custom on-chain program (built in the open, audited later).</li>
 <li>Honest disclosure of founder control and of today's one-wallet-one-vote app behaviour.</li>
 <li>Telegram bot levels (5M / 10M / 50M), raids, smashes, XP ledger, raffles, airdrops, and planned programs.</li>
@@ -642,8 +643,8 @@
 <ol>
 <li>Relationship between the 500M EVM supply and the 993M Solana supply (Section 2.2).</li>
 <li>Full current distribution of Solana supply (market, airdrop, team/founders, vesting) with addresses, and whether the 20M team allocation is locked (Section 2.1a).</li>
-<li>Which 3 Squads members are the permanent founder seats, the role of the 4th, and the outcome of pending proposals #9 (time lock to 53.6 days) and #10 (add member) (Section 3.1).</li>
-<li>Veto window length and holder voting period (Section 4.3).</li>
+<li>Which 3 Squads members are the permanent founder seats, the role of the 4th, and the outcome of pending proposal #10 (add member), and rejecting #9 (53.6 days) in favour of a 24-hour time-lock proposal (Section 3.1).</li>
+<li>Holder voting period; the veto window is set at 24 hours (Section 4.3).</li>
 <li>Whether votes stay one-eligible-wallet-one-vote or become balance-weighted (Section 4.4).</li>
 <li>Whether the meme-launch / launchpad mission stays in the vision, and how (Section 1).</li>
 <li>Holder loyalty drop minimum balance and start (Section 6.2).</li>

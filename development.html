@@ -52,7 +52,7 @@
         <div class="stat"><div class="stat-value">Solana</div><div class="stat-label">Main token (SPL)</div></div>
         <div class="stat"><div class="stat-value">4</div><div class="stat-label">EVM chains live (LayerZero OFT)</div></div>
         <div class="stat"><div class="stat-value">Not live</div><div class="stat-label">Solana ↔ EVM bridge</div></div>
-        <div class="stat"><div class="stat-value">30.4 days</div><div class="stat-label">Treasury time lock</div></div>
+        <div class="stat"><div class="stat-value">24 hours</div><div class="stat-label">Treasury time lock (30.4 days on-chain until the change executes)</div></div>
       </div>
     </div>
   </section>
@@ -116,7 +116,8 @@
       </div>
       <ul>
         <li><strong>2 of 4</strong> signers must approve any treasury transfer or settings change.</li>
-        <li>Every approved move waits a <strong>30.4-day public time lock</strong> before it can run.</li>
+        <li>Every approved move waits a <strong>public time lock</strong> before it can run. The DAO is moving it to <strong>24 hours</strong>; on-chain it is still 30.4 days until that settings change executes, which you can check in the Squads app.</li>
+        <li>After trustees decide, proposers have a <strong>24-hour veto window</strong>. If 60% of active proposers veto, the decision is blocked.</li>
         <li>Holder votes are signed messages in the <a href="https://app.root5dao.org">app</a> (no gas). Voting needs 5M ROOT5 and proposing needs 10M, checked live at each action.</li>
         <li>Planned: a weekly spending limit for community payouts, and an open-source on-chain governance program on Solana that enforces the proposer veto. It will be audited once the treasury's value justifies the cost. See the <a href="/whitepaper">whitepaper</a>.</li>
       </ul>
@@ -142,6 +143,7 @@
         <div class="roadmap-item completed"><div class="roadmap-phase">Done</div><div class="roadmap-title">Solana token live</div><div class="roadmap-desc">Launched on pump.fun; mint and freeze authority revoked.</div></div>
         <div class="roadmap-item completed"><div class="roadmap-phase">Done</div><div class="roadmap-title">EVM OFT on four chains</div><div class="roadmap-desc">Ethereum, BSC, Arbitrum and Base, with LayerZero V2 pathways between them.</div></div>
         <div class="roadmap-item completed"><div class="roadmap-phase">Done</div><div class="roadmap-title">Time-locked treasury</div><div class="roadmap-desc">100M ROOT5 in a 2-of-4 Squads multisig with a 30.4-day time lock.</div></div>
+        <div class="roadmap-item current"><div class="roadmap-phase">Now</div><div class="roadmap-title">Treasury time lock to 24 hours</div><div class="roadmap-desc">A Squads settings proposal that sets the lock to 24 hours. It waits the current 30.4-day lock before it takes effect.</div></div>
         <div class="roadmap-item current"><div class="roadmap-phase">Now</div><div class="roadmap-title">EVM contracts to a multisig</div><div class="roadmap-desc">Move EVM ownership and the LayerZero delegate from the deployer wallet to a 2-of-4 Safe on each chain, then publish it.</div></div>
         <div class="roadmap-item"><div class="roadmap-phase">Next</div><div class="roadmap-title">Weekly payouts and governance app upgrades</div><div class="roadmap-desc">The spending limit for community rewards; vote snapshots, wallet linking and the proposer veto in the app.</div></div>
         <div class="roadmap-item"><div class="roadmap-phase">Later</div><div class="roadmap-title">On-chain governance program, game launch</div><div class="roadmap-desc">The Solana governance program; sprite cards, NFC cards and the in-game marketplace.</div></div>

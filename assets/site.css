@@ -193,6 +193,10 @@ footer { border-top: 1px solid var(--line); padding-block: 56px 40px; background
 .hero-world h1 { font-size: clamp(2.3rem, 5.6vw, 4.2rem); filter: drop-shadow(0 2px 14px rgba(0,0,0,.85)); }
 .hero-world .lede { color: var(--fg); opacity: .88; text-shadow: 0 1px 12px rgba(0,0,0,.7); }
 .hero-world .hero-figure img { max-height: 640px; width: auto; margin-inline: auto; filter: drop-shadow(0 10px 30px rgba(0,0,0,.7)) drop-shadow(0 0 26px rgba(34, 197, 94, 0.22)); }
+.hero-title { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.hero-title .hero-brand { font-size: clamp(1.25rem, 2.6vw, 1.9rem); letter-spacing: 0.06em; }
+.hero-title .hero-brand span { white-space: nowrap; }
+.hero-title .hero-big { display: block; }
 .ticker { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
 .ticker div { display: flex; flex-direction: column; align-items: center; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius); background: color-mix(in srgb, var(--bg-sunk) 78%, transparent); backdrop-filter: blur(6px); min-width: 120px; }
 .ticker span { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
