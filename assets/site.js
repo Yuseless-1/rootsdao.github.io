@@ -137,7 +137,7 @@ function initWorld() {
   if (!world) return;
   const needle = world.querySelector("[data-needle]");
   const v = (k) => world.querySelector(`[data-v="${k}"]`);
-  Object.keys(VILLAGES).forEach((g) => { const i = new Image(); i.src = `${ROOT5.cdn}/art/village-${g}-800.webp`; });
+  Object.keys(VILLAGES).forEach((g) => { const i = new Image(); i.src = `${ROOT5.cdn}/art/v2/village-${g}-800.webp`; });
   let turn = 180;
   const show = (g) => {
     const d = VILLAGES[g];
@@ -147,7 +147,7 @@ function initWorld() {
     const img = v("img");
     img.style.opacity = "0";
     setTimeout(() => {
-      img.src = `${ROOT5.cdn}/art/village-${g}.webp`;
+      img.src = `${ROOT5.cdn}/art/v2/village-${g}.webp`;
       img.alt = `${d.name}, the ${g} guild village`;
       img.onload = () => { img.style.opacity = "1"; };
     }, 180);
