@@ -5,10 +5,10 @@
   const OPTIONAL = new Set(["sunglasses", "hair", "head"]);
   // A restyle costs a 10 ROOT5 burn from the visitor's Solana wallet. The burn carries a memo with a
   // random nonce; the Worker checks it on-chain and opens a credit for one finished restyle.
-  // Painters are tried in order: our Cloudflare Worker (shared daily allowance), then the public
+  // Painters are tried in order: our Vercel API, which paints with Cloudflare Workers AI (shared daily allowance), then the public
   // FLUX.1 Kontext Space on Hugging Face, called from the visitor's own browser so it uses that visitor's
   // free GPU allowance. Prompts are fixed here and in the Worker; no free text.
-  const API = "https://root5-pfp-ai.admins-1ea.workers.dev";
+  const API = "https://pfp-ai-vercel.vercel.app/api";   // Vercel functions (kept off Cloudflare Workers to save its request budget)
   const MINT = "AZEqLUaeDb3u6FnGVcLakprwgmk6bD3GPGzNXBZ1pump";
   const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
   const MEMO_PROGRAM = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr";
