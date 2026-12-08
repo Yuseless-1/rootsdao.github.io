@@ -107,9 +107,8 @@ section { padding-block: clamp(64px, 10vw, 120px); }
 .guild p { font-size: 0.95rem; color: var(--muted); }
 
 /* Character roster */
-.roster { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 40px; }
-@media (max-width: 900px) { .roster { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 560px) { .roster { grid-template-columns: repeat(2, 1fr); } }
+.roster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; max-width: 900px; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .roster { gap: 10px; } .roster figcaption span { font-size: .78rem; } }
 .card { background: linear-gradient(180deg, var(--bg-raised), var(--bg-sunk)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, border-color .2s ease; }
 .card:hover { transform: translateY(-4px); border-color: var(--aether-dim); }
 .card img { aspect-ratio: 3 / 4; object-fit: contain; background: radial-gradient(70% 60% at 50% 60%, color-mix(in srgb, var(--aether) 12%, transparent), transparent); }
